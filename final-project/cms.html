@@ -1,0 +1,1861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MercyMed — Medical center in Bishkek | Pediatrics and family medicine</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="cms.css">
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <div class="workspace">
+      <!-- Real MercyMed Homepage Visitor View -->
+      <div class="site-view" id="siteView">
+        <!-- Notice bar (synced to first active announcement) -->
+        <div class="notice" id="noticeBar">
+          <div class="container notice-bar">
+            <span id="noticeText">30% off all lab tests.</span>
+            <a class="notice-link" id="noticeLink" href="services.html#lab">Details</a>
+          </div>
+        </div>
+
+        <!-- Utility contact bar -->
+        <div class="topbar">
+          <div class="container topbar-inner">
+            <div class="topbar-group">
+              <a class="topbar-link" href="tel:+996770231813">+996 770 231 813</a>
+              <span id="topbarHoursText">Open from 09:00</span>
+              <a class="topbar-link" href="contact.html">Isakeeva St. 18/15, Ala-Too complex</a>
+            </div>
+            <div class="topbar-group">
+              <a class="topbar-link" href="https://www.instagram.com/mercymed.kg/" target="_blank" rel="noopener">@mercymed.kg</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Header -->
+        <div class="site-header">
+          <div class="container header-bar">
+            <a class="logo" href="index.html">
+              <img class="logo-mark" src="img/logo.svg" alt="MercyMed" width="40" height="40">
+              <span class="logo-text">
+                <img class="wordmark" src="img/wordmark.svg" alt="MercyMed" width="121" height="22">
+                <span class="logo-sub">MEDICAL CENTER</span>
+              </span>
+            </a>
+            <div class="nav-links">
+              <a class="nav-link" href="services.html">Services</a>
+              <a class="nav-link" href="doctors.html">Doctors</a>
+              <a class="nav-link" href="international.html">International</a>
+              <a class="nav-link" href="organisations.html">Organisations</a>
+              <a class="nav-link" href="about.html">About</a>
+              <a class="nav-link" href="contact.html">Contact</a>
+            </div>
+            <div class="header-end">
+              <a class="btn-orange" href="booking.html">Book a visit</a>
+              <button type="button" class="cms-toggle-btn" id="togglePanelBtn">Staff CMS</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Preview banner (only visible while reviewing an AI proposal) -->
+        <div class="preview-banner is-hidden" id="previewBanner">
+          <span id="previewBannerText">Previewing proposed changes — approve in the Staff CMS panel to save.</span>
+          <button type="button" class="btn-small" id="bannerFocusBtn">Review changes</button>
+        </div>
+
+        <!-- Hero -->
+        <div class="hero-band">
+          <div class="container hero-layout">
+            <div class="hero-copy">
+              <h1 class="hero-title">Doctors who take time for your family.</h1>
+              <p class="hero-lead">Evidence-based, international medicine for the whole family in one place. Consultations in Kyrgyz, Russian, English, Chinese, German and French.</p>
+              <div class="hero-actions">
+                <a class="btn-orange" href="booking.html">Book a visit</a>
+                <a class="btn-light" href="https://wa.me/996770231813" target="_blank" rel="noopener">Ask on WhatsApp</a>
+                <a class="btn-light" href="tel:+996770231813">Call</a>
+              </div>
+              <div class="hero-proof">
+                <a class="hero-proof-link" href="https://2gis.kg/bishkek/firm/70000001080819179/tab/reviews" target="_blank" rel="noopener">5.0 on 2GIS</a>
+                <a class="hero-proof-link" href="https://odoctor.kg/clinics/bishkek/mercymed#reviews" target="_blank" rel="noopener">9.6 out of 10 on odoctor.kg</a>
+                <span>Consultations in 6 languages</span>
+              </div>
+            </div>
+            <div class="hero-media">
+              <img class="hero-photo" src="img/hero.webp" alt="Entrance to MercyMed medical center on Isakeeva Street, Bishkek">
+            </div>
+          </div>
+        </div>
+
+        <!-- Key clinic info strip -->
+        <div class="info-strip">
+          <div class="container">
+            <div class="info-row">
+              <div class="info-cell">
+                <span class="info-label">Address</span>
+                <a class="info-value info-value-link" href="contact.html">Isakeeva St. 18/15, Ala-Too complex</a>
+              </div>
+              <div class="info-cell">
+                <span class="info-label">Hours</span>
+                <span class="info-value" id="infoHoursSummary">Open from 09:00</span>
+              </div>
+              <div class="info-cell">
+                <span class="info-label">Phone &amp; WhatsApp</span>
+                <a class="info-value info-value-link" href="tel:+996770231813">+996 770 231 813</a>
+              </div>
+              <div class="info-cell">
+                <span class="info-label">Doctor's visit</span>
+                <span class="info-value">from 1,750 som</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Medical services -->
+        <div class="page-section" id="services">
+          <div class="container">
+            <div class="section-head">
+              <div>
+                <h2 class="section-title">Medical services</h2>
+                <p class="section-sub">Pediatrics, family medicine, specialists and tests, all in one clinic.</p>
+              </div>
+              <a class="text-link" href="services.html">All services →</a>
+            </div>
+            <ul class="tiles-list" id="servicesPreviewList"></ul>
+          </div>
+        </div>
+
+        <!-- Our doctors (CMS-driven Team Cards) -->
+        <div class="page-section page-section-gray" id="team">
+          <div class="container">
+            <div class="section-head">
+              <div>
+                <h2 class="section-title">Our doctors</h2>
+              </div>
+              <a class="text-link" href="doctors.html">All doctors →</a>
+            </div>
+            <ul class="team-list" id="teamPreviewList"></ul>
+          </div>
+        </div>
+
+        <!-- Opening hours (CMS-driven Opening Hours) -->
+        <div class="page-section" id="hours">
+          <div class="container">
+            <div class="section-head">
+              <div>
+                <h2 class="section-title">Opening hours</h2>
+                <p class="section-sub">Isakeeva St. 18/15, block 3, Ala-Too residential complex, Bishkek.</p>
+              </div>
+              <a class="text-link" href="contact.html">Contact &amp; map →</a>
+            </div>
+            <ul class="hours-list" id="hoursPreviewList"></ul>
+          </div>
+        </div>
+
+        <!-- Why families choose MercyMed -->
+        <div class="page-section page-section-gray" id="why">
+          <div class="container">
+            <div class="section-head">
+              <h2 class="section-title">Why families choose MercyMed</h2>
+            </div>
+            <div class="why-layout">
+              <div class="lab-card">
+                <span class="lab-tag">Partner laboratories</span>
+                <h3 class="lab-title">30% off lab tests, and all of it is yours</h3>
+                <p class="lab-text">Our partner laboratories give the clinic a 30% discount and we pass it on to you. We don't earn from lab tests, so your doctor only orders what you really need.</p>
+                <a class="text-link" href="services.html#lab">More about lab tests →</a>
+              </div>
+              <div class="facts-wrap">
+                <div class="fact-box">
+                  <span class="fact-num" id="factDoctorsNum">10</span>
+                  <span class="fact-desc">people on the team</span>
+                </div>
+                <div class="fact-box">
+                  <span class="fact-num">6</span>
+                  <span class="fact-desc">consultation languages</span>
+                </div>
+                <div class="fact-box">
+                  <span class="fact-num">5.0</span>
+                  <a class="fact-desc" href="https://2gis.kg/bishkek/firm/70000001080819179/tab/reviews" target="_blank" rel="noopener">rating on 2GIS →</a>
+                </div>
+                <div class="fact-box">
+                  <span class="fact-num">9.6</span>
+                  <a class="fact-desc" href="https://odoctor.kg/clinics/bishkek/mercymed#reviews" target="_blank" rel="noopener">out of 10 on odoctor.kg →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Announcements (CMS-driven) -->
+        <div class="page-section" id="announcements">
+          <div class="container">
+            <div class="section-head">
+              <div>
+                <h2 class="section-title">Announcements</h2>
+                <p class="section-sub">Clinic updates, offers and important notices.</p>
+              </div>
+              <a class="text-link" href="booking.html">Book a visit →</a>
+            </div>
+            <ul class="ann-list" id="announcementsPreviewList"></ul>
+          </div>
+        </div>
+
+        <!-- News -->
+        <div class="page-section" id="news">
+          <div class="container">
+            <div class="section-head">
+              <div>
+                <h2 class="section-title">News</h2>
+                <p class="section-sub">Clinic news and the latest posts from our Instagram.</p>
+              </div>
+              <a class="text-link" href="https://www.instagram.com/mercymed.kg/" target="_blank" rel="noopener">More on Instagram →</a>
+            </div>
+            <ul class="news-list">
+              <li class="news-card">
+                <img class="news-img" src="img/instagram/english.webp" alt="Consultations in English and five other languages">
+                <span class="news-date">2026-10-20</span>
+                <h3 class="news-title">Consultations in six languages</h3>
+                <p class="news-text">Care in Kyrgyz, Russian, English, Chinese, German and French for local and international families.</p>
+              </li>
+              <li class="news-card">
+                <img class="news-img" src="img/instagram/vaccines.webp" alt="Preventive check-ups and lab tests">
+                <span class="news-date">2026-10-10</span>
+                <h3 class="news-title">30% off all lab tests</h3>
+                <p class="news-text">Our partner laboratories give MercyMed a 30% discount, and we pass all of it on to patients.</p>
+              </li>
+              <li class="news-card">
+                <img class="news-img" src="img/instagram/home-visits.webp" alt="Home visits for children">
+                <span class="news-date">2026-10-01</span>
+                <h3 class="news-title">Home visits &amp; WhatsApp booking</h3>
+                <p class="news-text">Book directly through WhatsApp in under a minute, or request a home visit when your child is unwell.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Booking call-to-action band -->
+        <div class="cta-band">
+          <div class="container cta-band-inner">
+            <div>
+              <h2 class="cta-band-title">Booking takes a minute</h2>
+              <p class="cta-band-text">Fill in a short form and WhatsApp opens with a ready message. Or simply call us.</p>
+            </div>
+            <div class="cta-band-actions">
+              <a class="btn-orange" href="booking.html">Book a visit</a>
+              <a class="btn-light" href="tel:+996770231813">Call</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="site-footer">
+          <div class="container">
+            <div class="footer-row">
+              <div class="footer-brand">
+                <a class="logo" href="index.html">
+                  <img class="logo-mark" src="img/logo.svg" alt="MercyMed" width="36" height="36">
+                  <span class="logo-text">
+                    <img class="wordmark" src="img/wordmark.svg" alt="MercyMed" width="99" height="18">
+                    <span class="logo-sub">MEDICAL CENTER</span>
+                  </span>
+                </a>
+                <p>A medical center for the whole family in Bishkek: evidence-based, international medicine.</p>
+              </div>
+              <div class="footer-col">
+                <h3 class="footer-heading">Pages</h3>
+                <a class="footer-link" href="services.html">Services</a>
+                <a class="footer-link" href="doctors.html">Doctors</a>
+                <a class="footer-link" href="international.html">International</a>
+                <a class="footer-link" href="organisations.html">Organisations</a>
+                <a class="footer-link" href="about.html">About</a>
+                <a class="footer-link" href="contact.html">Contact</a>
+                <a class="footer-link" href="booking.html">Book an appointment</a>
+              </div>
+              <div class="footer-col">
+                <h3 class="footer-heading">Contact</h3>
+                <a class="footer-link" href="tel:+996770231813">+996 770 231 813</a>
+                <a class="footer-link" href="mailto:medicalcenter@mercymed.kg">medicalcenter@mercymed.kg</a>
+                <span>Isakeeva St. 18/15, Ala-Too complex</span>
+                <span id="footerHoursText">Open from 09:00</span>
+              </div>
+              <div class="footer-col">
+                <h3 class="footer-heading">Find us</h3>
+                <a class="footer-link" href="https://www.instagram.com/mercymed.kg/" target="_blank" rel="noopener">Instagram</a>
+                <a class="footer-link" href="https://2gis.kg/bishkek/firm/70000001080819179" target="_blank" rel="noopener">2GIS</a>
+                <a class="footer-link" href="https://odoctor.kg/clinics/bishkek/mercymed" target="_blank" rel="noopener">odoctor.kg</a>
+              </div>
+            </div>
+            <div class="footer-bottom">
+              <p>© 2026 MercyMed. All rights reserved.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Toggleable Staff CMS Side Panel (closed by default!) -->
+      <div class="cms-panel is-hidden" id="cmsPanel">
+        <div class="panel-header">
+          <h2 class="panel-title">Staff CMS</h2>
+          <button type="button" class="btn-small" id="closePanelBtn">Close</button>
+        </div>
+
+        <!-- TOP: Ask AI in Plain English box -->
+        <div class="ai-box" id="aiBox">
+          <div class="ai-head">
+            <h3 class="ai-title">Ask AI in Plain English</h3>
+            <span class="ai-badge">Preview → Approve &amp; Save</span>
+          </div>
+          <p class="ai-desc">Describe an edit to Opening Hours, Team Cards, Services, or Announcements. Nothing saves until you preview and click Approve &amp; Save.</p>
+          <textarea id="aiPromptInput" placeholder="e.g. Add announcement Free flu shot clinic on 2026-11-15, or Change Mon–Fri hours to 08:30 to 17:30"></textarea>
+          <div class="ai-examples">
+            <button type="button" class="chip-btn" id="exHoursBtn">Mon–Fri 08:30–17:30</button>
+            <button type="button" class="chip-btn" id="exFakeTimeBtn">Test fake 27:00</button>
+            <button type="button" class="chip-btn" id="exAddDocBtn">Add Dr. Elena Kim</button>
+            <button type="button" class="chip-btn" id="exAddSvcBtn">Add Dermatology</button>
+            <button type="button" class="chip-btn" id="exAddAnnBtn">Add Announcement</button>
+          </div>
+          <div class="ai-actions">
+            <span class="ai-model-note" id="aiModelNote">Antigravity SDK · gemini-2.5-flash</span>
+            <button type="button" class="btn-cms-primary" id="askAiBtn">Ask AI &amp; Preview</button>
+          </div>
+          <div class="status-box status-error is-hidden" id="aiErrorBox"></div>
+          <div class="status-box status-info is-hidden" id="aiStatusBox"></div>
+
+          <!-- Hidden until a real change exists to preview -->
+          <div class="proposal-card is-hidden" id="proposalCard">
+            <h3 class="proposal-title">Proposed Changes</h3>
+            <p class="proposal-summary" id="proposalSummary"></p>
+            <ul class="proposal-list" id="proposalDiffList"></ul>
+            <div class="proposal-actions">
+              <button type="button" class="btn-approve" id="approveBtn">Approve &amp; Save</button>
+              <button type="button" class="btn-danger" id="discardBtn">Cancel</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-box status-success is-hidden" id="globalSuccessBox"></div>
+        <div class="status-box status-error is-hidden" id="globalErrorBox"></div>
+
+        <!-- Section tabs -->
+        <div class="panel-tabs">
+          <button type="button" class="tab-btn tab-active" id="tabHoursBtn">Opening Hours</button>
+          <button type="button" class="tab-btn" id="tabTeamBtn">Team Cards</button>
+          <button type="button" class="tab-btn" id="tabServicesBtn">Services</button>
+          <button type="button" class="tab-btn" id="tabAnnouncementsBtn">Announcements</button>
+        </div>
+
+        <!-- Opening Hours direct editor -->
+        <div class="editor-section" id="hoursEditorSection">
+          <div class="editor-head">
+            <div>
+              <h3 class="editor-title">Opening Hours</h3>
+              <span class="token-note">Direct edits use 0 tokens · Real 24h times only</span>
+            </div>
+            <button type="button" class="btn-cms-primary btn-small" id="addHoursBtn">+ Add row</button>
+          </div>
+          <ul class="editor-items" id="hoursEditorList"></ul>
+        </div>
+
+        <!-- Team Cards direct editor -->
+        <div class="editor-section is-hidden" id="teamEditorSection">
+          <div class="editor-head">
+            <div>
+              <h3 class="editor-title">Team Cards</h3>
+              <span class="token-note">Direct edits use 0 tokens</span>
+            </div>
+            <button type="button" class="btn-cms-primary btn-small" id="addTeamBtn">+ Add card</button>
+          </div>
+          <ul class="editor-items" id="teamEditorList"></ul>
+        </div>
+
+        <!-- Services direct editor -->
+        <div class="editor-section is-hidden" id="servicesEditorSection">
+          <div class="editor-head">
+            <div>
+              <h3 class="editor-title">Services</h3>
+              <span class="token-note">Direct edits use 0 tokens · Validated pricing &amp; links</span>
+            </div>
+            <button type="button" class="btn-cms-primary btn-small" id="addServiceBtn">+ Add service</button>
+          </div>
+          <ul class="editor-items" id="servicesEditorList"></ul>
+        </div>
+
+        <!-- Announcements direct editor -->
+        <div class="editor-section is-hidden" id="announcementsEditorSection">
+          <div class="editor-head">
+            <div>
+              <h3 class="editor-title">Announcements</h3>
+              <span class="token-note">Direct edits use 0 tokens · Real dates YYYY-MM-DD</span>
+            </div>
+            <button type="button" class="btn-cms-primary btn-small" id="addAnnouncementBtn">+ Add announcement</button>
+          </div>
+          <ul class="editor-items" id="announcementsEditorList"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var TIME_RE = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
+
+      var state = {
+        panelOpen: false,
+        activeTab: "hours",
+        selectedSection: null,
+        selectedId: null,
+        opening_hours: [],
+        team: [],
+        services: [],
+        announcements: [],
+        pendingProposal: null,
+        mode: "live",
+        model: "gemini-2.5-flash"
+      };
+
+      var el = {
+        appShell: document.getElementById("appShell"),
+        togglePanelBtn: document.getElementById("togglePanelBtn"),
+        closePanelBtn: document.getElementById("closePanelBtn"),
+        cmsPanel: document.getElementById("cmsPanel"),
+        topbarHoursText: document.getElementById("topbarHoursText"),
+        noticeBar: document.getElementById("noticeBar"),
+        noticeText: document.getElementById("noticeText"),
+        noticeLink: document.getElementById("noticeLink"),
+        infoHoursSummary: document.getElementById("infoHoursSummary"),
+        footerHoursText: document.getElementById("footerHoursText"),
+        factDoctorsNum: document.getElementById("factDoctorsNum"),
+        previewBanner: document.getElementById("previewBanner"),
+        previewBannerText: document.getElementById("previewBannerText"),
+        bannerFocusBtn: document.getElementById("bannerFocusBtn"),
+        hoursPreviewList: document.getElementById("hoursPreviewList"),
+        teamPreviewList: document.getElementById("teamPreviewList"),
+        servicesPreviewList: document.getElementById("servicesPreviewList"),
+        announcementsPreviewList: document.getElementById("announcementsPreviewList"),
+        aiPromptInput: document.getElementById("aiPromptInput"),
+        aiModelNote: document.getElementById("aiModelNote"),
+        askAiBtn: document.getElementById("askAiBtn"),
+        exHoursBtn: document.getElementById("exHoursBtn"),
+        exFakeTimeBtn: document.getElementById("exFakeTimeBtn"),
+        exAddDocBtn: document.getElementById("exAddDocBtn"),
+        exAddSvcBtn: document.getElementById("exAddSvcBtn"),
+        exAddAnnBtn: document.getElementById("exAddAnnBtn"),
+        aiErrorBox: document.getElementById("aiErrorBox"),
+        aiStatusBox: document.getElementById("aiStatusBox"),
+        proposalCard: document.getElementById("proposalCard"),
+        proposalSummary: document.getElementById("proposalSummary"),
+        proposalDiffList: document.getElementById("proposalDiffList"),
+        approveBtn: document.getElementById("approveBtn"),
+        discardBtn: document.getElementById("discardBtn"),
+        globalSuccessBox: document.getElementById("globalSuccessBox"),
+        globalErrorBox: document.getElementById("globalErrorBox"),
+        tabHoursBtn: document.getElementById("tabHoursBtn"),
+        tabTeamBtn: document.getElementById("tabTeamBtn"),
+        tabServicesBtn: document.getElementById("tabServicesBtn"),
+        tabAnnouncementsBtn: document.getElementById("tabAnnouncementsBtn"),
+        hoursEditorSection: document.getElementById("hoursEditorSection"),
+        teamEditorSection: document.getElementById("teamEditorSection"),
+        servicesEditorSection: document.getElementById("servicesEditorSection"),
+        announcementsEditorSection: document.getElementById("announcementsEditorSection"),
+        addHoursBtn: document.getElementById("addHoursBtn"),
+        hoursEditorList: document.getElementById("hoursEditorList"),
+        addTeamBtn: document.getElementById("addTeamBtn"),
+        teamEditorList: document.getElementById("teamEditorList"),
+        addServiceBtn: document.getElementById("addServiceBtn"),
+        servicesEditorList: document.getElementById("servicesEditorList"),
+        addAnnouncementBtn: document.getElementById("addAnnouncementBtn"),
+        announcementsEditorList: document.getElementById("announcementsEditorList")
+      };
+
+      function node(tag, className, text) {
+        var n = document.createElement(tag);
+        if (className) {
+          n.className = className;
+        }
+        if (text !== undefined && text !== null) {
+          n.textContent = String(text);
+        }
+        return n;
+      }
+
+      function clearNode(n) {
+        while (n.firstChild) {
+          n.removeChild(n.firstChild);
+        }
+      }
+
+      function showBox(box, text) {
+        if (!text) {
+          box.classList.add("is-hidden");
+          box.textContent = "";
+          return;
+        }
+        box.textContent = text;
+        box.classList.remove("is-hidden");
+      }
+
+      function flashSuccess(msg) {
+        showBox(el.globalErrorBox, "");
+        showBox(el.globalSuccessBox, msg);
+      }
+
+      function flashError(msg) {
+        showBox(el.globalSuccessBox, "");
+        showBox(el.globalErrorBox, msg);
+      }
+
+      function timeToMinutes(t) {
+        var parts = t.split(":");
+        return parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
+      }
+
+      function validateHoursRowClient(row) {
+        var errs = [];
+        if (!row.day || !row.day.trim()) {
+          errs.push("Day / schedule label is required.");
+        }
+        if (!row.closed) {
+          if (!TIME_RE.test(row.open)) {
+            errs.push("Invalid open time '" + row.open + "'. Use real 24-hour HH:MM (00:00–23:59). Fake times like 27:00 are blocked.");
+          }
+          if (!TIME_RE.test(row.close)) {
+            errs.push("Invalid close time '" + row.close + "'. Use real 24-hour HH:MM (00:00–23:59). Fake times like 27:00 are blocked.");
+          }
+          if (TIME_RE.test(row.open) && TIME_RE.test(row.close)) {
+            if (timeToMinutes(row.close) <= timeToMinutes(row.open)) {
+              errs.push("Closing time (" + row.close + ") must be after opening time (" + row.open + ").");
+            }
+          }
+        }
+        return errs;
+      }
+
+      function validateTeamCardClient(card) {
+        var errs = [];
+        if (!card.name || !card.name.trim()) {
+          errs.push("Full name is required.");
+        }
+        if (!card.role || !card.role.trim()) {
+          errs.push("Role / specialty is required.");
+        }
+        if (card.years !== "" && (!/^\d+$/.test(card.years) || parseInt(card.years, 10) > 80)) {
+          errs.push("Years of experience must be a number from 0 to 80.");
+        }
+        if (card.photo && !/^(https?:\/\/\S+|img\/[a-zA-Z0-9_./-]+)$/.test(card.photo)) {
+          errs.push("Photo must be an https:// URL, http:// URL, or local img/... path.");
+        }
+        return errs;
+      }
+
+      function validateServiceClient(svc) {
+        var errs = [];
+        if (!svc.name || !svc.name.trim()) {
+          errs.push("Service name is required.");
+        }
+        if (!svc.audience || !svc.audience.trim()) {
+          errs.push("Audience is required (e.g. Adults, Children 0–18).");
+        }
+        if (svc.price && /(?:^|\s)-\s*\d/.test(svc.price)) {
+          errs.push("Negative price '" + svc.price + "' is not allowed.");
+        }
+        if (svc.link && !/^(https?:\/\/\S+|services\.html(?:#[a-zA-Z0-9_-]+)?)$/.test(svc.link)) {
+          errs.push("Link must be services.html#... or an https:// / http:// URL.");
+        }
+        return errs;
+      }
+
+      function isValidIsoDate(val) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(val)) {
+          return false;
+        }
+        var parts = val.split("-");
+        var y = parseInt(parts[0], 10);
+        var m = parseInt(parts[1], 10);
+        var d = parseInt(parts[2], 10);
+        var dt = new Date(Date.UTC(y, m - 1, d));
+        return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+      }
+
+      function validateAnnouncementClient(ann) {
+        var errs = [];
+        if (!ann.title || !ann.title.trim()) {
+          errs.push("Announcement title is required.");
+        }
+        if (!ann.date || !isValidIsoDate(ann.date)) {
+          errs.push("Invalid date '" + ann.date + "'. Use a real calendar date YYYY-MM-DD.");
+        }
+        if (ann.link && !/^(https?:\/\/\S+|(?:index|services|doctors|international|organisations|about|booking|contact)\.html(?:#[a-zA-Z0-9_-]+)?)$/.test(ann.link)) {
+          errs.push("Link must be a clinic page (e.g. services.html#lab) or an https:// / http:// URL.");
+        }
+        return errs;
+      }
+
+      function initialsOf(name) {
+        var parts = (name || "?").trim().split(/\s+/);
+        var out = "";
+        for (var i = 0; i < parts.length && out.length < 2; i++) {
+          if (parts[i]) {
+            out += parts[i].charAt(0).toUpperCase();
+          }
+        }
+        return out || "?";
+      }
+
+      function formatRowRange(row) {
+        return row.closed ? "Closed" : row.open + "–" + row.close;
+      }
+
+      function hasRealProposal() {
+        return Boolean(
+          state.pendingProposal &&
+          state.pendingProposal.data &&
+          Array.isArray(state.pendingProposal.changes) &&
+          state.pendingProposal.changes.length > 0
+        );
+      }
+
+      function activePreviewData() {
+        if (hasRealProposal()) {
+          return state.pendingProposal.data;
+        }
+        return {
+          opening_hours: state.opening_hours,
+          team: state.team,
+          services: state.services,
+          announcements: state.announcements
+        };
+      }
+
+      function isProposedChanged(section, item) {
+        if (!hasRealProposal()) {
+          return false;
+        }
+        var baseList = state[section];
+        for (var i = 0; i < baseList.length; i++) {
+          if (baseList[i].id === item.id) {
+            return JSON.stringify(baseList[i]) !== JSON.stringify(item);
+          }
+        }
+        return true;
+      }
+
+      function summarizeClinicHours(rows) {
+        for (var i = 0; i < rows.length; i++) {
+          if (!rows[i].closed && rows[i].open) {
+            return rows[i].day + ": " + rows[i].open + "–" + rows[i].close;
+          }
+        }
+        return "See opening hours";
+      }
+
+      function setPanelOpen(open) {
+        state.panelOpen = open;
+        if (open) {
+          el.appShell.classList.add("cms-open");
+          el.cmsPanel.classList.remove("is-hidden");
+          el.togglePanelBtn.textContent = "Close CMS";
+        } else {
+          el.appShell.classList.remove("cms-open");
+          el.cmsPanel.classList.add("is-hidden");
+          el.togglePanelBtn.textContent = "Staff CMS";
+          state.selectedSection = null;
+          state.selectedId = null;
+        }
+        renderAll();
+      }
+
+      function setActiveTab(tab) {
+        state.activeTab = tab;
+        el.tabHoursBtn.classList.remove("tab-active");
+        el.tabTeamBtn.classList.remove("tab-active");
+        el.tabServicesBtn.classList.remove("tab-active");
+        el.tabAnnouncementsBtn.classList.remove("tab-active");
+        el.hoursEditorSection.classList.add("is-hidden");
+        el.teamEditorSection.classList.add("is-hidden");
+        el.servicesEditorSection.classList.add("is-hidden");
+        el.announcementsEditorSection.classList.add("is-hidden");
+        if (tab === "hours") {
+          el.tabHoursBtn.classList.add("tab-active");
+          el.hoursEditorSection.classList.remove("is-hidden");
+        } else if (tab === "team") {
+          el.tabTeamBtn.classList.add("tab-active");
+          el.teamEditorSection.classList.remove("is-hidden");
+        } else if (tab === "services") {
+          el.tabServicesBtn.classList.add("tab-active");
+          el.servicesEditorSection.classList.remove("is-hidden");
+        } else {
+          el.tabAnnouncementsBtn.classList.add("tab-active");
+          el.announcementsEditorSection.classList.remove("is-hidden");
+        }
+      }
+
+      function selectItemDirect(section, id) {
+        if (!state.panelOpen) {
+          return;
+        }
+        state.selectedSection = section;
+        state.selectedId = id;
+        setActiveTab(section);
+        renderAll();
+        var targetId = "editor-item-" + section + "-" + id;
+        var editorEl = document.getElementById(targetId);
+        if (editorEl && editorEl.scrollIntoView) {
+          editorEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }
+
+      function renderMode() {
+        if (state.mode === "offline") {
+          el.aiModelNote.textContent = "Local parser (--offline) · 0 tokens";
+        } else {
+          el.aiModelNote.textContent = "Antigravity SDK · model=\"" + state.model + "\"";
+        }
+      }
+
+      function renderProposal() {
+        if (!hasRealProposal()) {
+          el.proposalCard.classList.add("is-hidden");
+          el.previewBanner.classList.add("is-hidden");
+          clearNode(el.proposalDiffList);
+          return;
+        }
+        el.proposalCard.classList.remove("is-hidden");
+        if (state.panelOpen) {
+          el.previewBanner.classList.remove("is-hidden");
+        } else {
+          el.previewBanner.classList.add("is-hidden");
+        }
+        el.proposalSummary.textContent = state.pendingProposal.summary || "Review proposed edits below.";
+        el.previewBannerText.textContent = "Previewing " + state.pendingProposal.changes.length + " proposed change(s) — approve in Staff CMS to save.";
+        clearNode(el.proposalDiffList);
+        state.pendingProposal.changes.forEach(function (change) {
+          el.proposalDiffList.appendChild(node("li", "proposal-list-item", change));
+        });
+      }
+
+      function renderHoursPreview(rows) {
+        var summary = summarizeClinicHours(rows);
+        el.topbarHoursText.textContent = summary;
+        el.infoHoursSummary.textContent = summary;
+        el.footerHoursText.textContent = summary;
+
+        clearNode(el.hoursPreviewList);
+        if (rows.length === 0) {
+          el.hoursPreviewList.appendChild(node("li", "hours-note", "Hours coming soon."));
+          return;
+        }
+
+        rows.forEach(function (row) {
+          var isSelected = state.panelOpen && state.selectedSection === "hours" && state.selectedId === row.id;
+          var isProposed = state.panelOpen && isProposedChanged("opening_hours", row);
+          var cls = "hours-item editable-item";
+          if (isSelected) {
+            cls += " editable-selected";
+          } else if (isProposed) {
+            cls += " editable-proposed";
+          }
+
+          var li = node("li", cls);
+          var left = node("div", "hours-left");
+          left.appendChild(node("span", "hours-day", row.day));
+          if (row.note) {
+            left.appendChild(node("span", "hours-note", row.note));
+          }
+
+          var right = node("div", "hours-right");
+          if (isProposed) {
+            right.appendChild(node("span", "proposed-badge", "Proposed"));
+          } else {
+            right.appendChild(node("span", "edit-badge", "Edit"));
+            right.appendChild(node("span", "selected-badge", "Selected"));
+          }
+
+          var timeCls = row.closed ? "hours-time hours-closed" : "hours-time";
+          right.appendChild(node("span", timeCls, formatRowRange(row)));
+
+          li.appendChild(left);
+          li.appendChild(right);
+          li.addEventListener("click", function () {
+            selectItemDirect("hours", row.id);
+          });
+          el.hoursPreviewList.appendChild(li);
+        });
+      }
+
+      function renderTeamPreview(cards) {
+        el.factDoctorsNum.textContent = String(cards.length);
+        clearNode(el.teamPreviewList);
+
+        if (cards.length === 0) {
+          el.teamPreviewList.appendChild(node("li", "hours-note", "Team profiles coming soon."));
+          return;
+        }
+
+        cards.forEach(function (card) {
+          var isSelected = state.panelOpen && state.selectedSection === "team" && state.selectedId === card.id;
+          var isProposed = state.panelOpen && isProposedChanged("team", card);
+          var cls = "team-card editable-item";
+          if (isSelected) {
+            cls += " editable-selected";
+          } else if (isProposed) {
+            cls += " editable-proposed";
+          }
+
+          var li = node("li", cls);
+
+          var photoBox = node("div", "team-photo-box");
+          if (card.photo) {
+            var img = node("img", "team-photo");
+            img.src = card.photo;
+            img.alt = card.name;
+            photoBox.appendChild(img);
+          } else {
+            photoBox.appendChild(node("div", "avatar-fallback", initialsOf(card.name)));
+          }
+          li.appendChild(photoBox);
+
+          var body = node("div", "team-card-body");
+          var nameRow = node("div", "team-name-row");
+          nameRow.appendChild(node("h3", "team-name", card.name));
+          if (isProposed) {
+            nameRow.appendChild(node("span", "proposed-badge", "Proposed"));
+          } else {
+            nameRow.appendChild(node("span", "edit-badge", "Edit"));
+            nameRow.appendChild(node("span", "selected-badge", "Selected"));
+          }
+          body.appendChild(nameRow);
+
+          body.appendChild(node("span", "team-role", card.role));
+          if (card.bio) {
+            body.appendChild(node("p", "team-bio", card.bio));
+          }
+
+          var metaParts = [];
+          if (card.years) {
+            metaParts.push(card.years + " years experience");
+          }
+          if (card.languages) {
+            metaParts.push(card.languages);
+          }
+          if (metaParts.length > 0) {
+            body.appendChild(node("span", "team-meta", metaParts.join(" · ")));
+          }
+
+          var bookLink = node("a", "team-book-link", "Book →");
+          bookLink.href = "booking.html";
+          bookLink.addEventListener("click", function (ev) {
+            if (state.panelOpen) {
+              ev.preventDefault();
+            }
+          });
+          body.appendChild(bookLink);
+
+          li.appendChild(body);
+          li.addEventListener("click", function () {
+            selectItemDirect("team", card.id);
+          });
+          el.teamPreviewList.appendChild(li);
+        });
+      }
+
+      function renderHoursEditor() {
+        el.tabHoursBtn.textContent = "Opening Hours (" + state.opening_hours.length + ")";
+        clearNode(el.hoursEditorList);
+
+        state.opening_hours.forEach(function (row) {
+          var isSelected = state.selectedSection === "hours" && state.selectedId === row.id;
+          var li = node("li", isSelected ? "editor-item editor-item-selected" : "editor-item");
+          li.id = "editor-item-hours-" + row.id;
+
+          var summaryRow = node("div", "editor-summary-row");
+          var summaryText = node("div", "editor-summary-text");
+          summaryText.appendChild(node("span", "editor-item-name", row.day || "Untitled row"));
+          summaryText.appendChild(node("span", "editor-item-sub", formatRowRange(row)));
+          summaryRow.appendChild(summaryText);
+          summaryRow.appendChild(node("span", "edit-badge", "Edit"));
+          summaryRow.appendChild(node("span", "selected-badge", "Editing"));
+
+          summaryRow.addEventListener("click", function () {
+            state.selectedSection = "hours";
+            state.selectedId = isSelected ? null : row.id;
+            renderAll();
+          });
+          li.appendChild(summaryRow);
+
+          if (isSelected) {
+            var fields = node("div", "editor-fields");
+            var errBox = node("div", "status-box status-error is-hidden");
+
+            var dayGroup = node("div", "field-group");
+            dayGroup.appendChild(node("span", "field-label", "Day / Schedule Label"));
+            var dayInput = node("input");
+            dayInput.type = "text";
+            dayInput.value = row.day;
+            dayInput.placeholder = "e.g. Mon–Fri (Clinic)";
+            dayGroup.appendChild(dayInput);
+            fields.appendChild(dayGroup);
+
+            var closedRow = node("div", "checkbox-row");
+            var closedInput = node("input", "checkbox-input");
+            closedInput.type = "checkbox";
+            closedInput.checked = Boolean(row.closed);
+            closedRow.appendChild(closedInput);
+            closedRow.appendChild(node("span", "field-label", "Closed on this day"));
+            fields.appendChild(closedRow);
+
+            var timeRow = node("div", "field-row");
+            var openGroup = node("div", "field-group");
+            openGroup.appendChild(node("span", "field-label", "Open (HH:MM)"));
+            var openInput = node("input");
+            openInput.type = "text";
+            openInput.value = row.open;
+            openInput.placeholder = "09:00";
+            openInput.disabled = closedInput.checked;
+            openGroup.appendChild(openInput);
+
+            var closeGroup = node("div", "field-group");
+            closeGroup.appendChild(node("span", "field-label", "Close (HH:MM)"));
+            var closeInput = node("input");
+            closeInput.type = "text";
+            closeInput.value = row.close;
+            closeInput.placeholder = "18:00";
+            closeInput.disabled = closedInput.checked;
+            closeGroup.appendChild(closeInput);
+
+            timeRow.appendChild(openGroup);
+            timeRow.appendChild(closeGroup);
+            fields.appendChild(timeRow);
+
+            fields.appendChild(node("span", "field-hint", "Only real 24-hour times allowed (00:00–23:59). Fake times like 27:00 are blocked."));
+
+            closedInput.addEventListener("change", function () {
+              openInput.disabled = closedInput.checked;
+              closeInput.disabled = closedInput.checked;
+              if (closedInput.checked) {
+                openInput.value = "";
+                closeInput.value = "";
+              }
+            });
+
+            var noteGroup = node("div", "field-group");
+            noteGroup.appendChild(node("span", "field-label", "Note (optional)"));
+            var noteInput = node("input");
+            noteInput.type = "text";
+            noteInput.value = row.note || "";
+            noteGroup.appendChild(noteInput);
+            fields.appendChild(noteGroup);
+
+            fields.appendChild(errBox);
+
+            var actions = node("div", "editor-actions");
+            var saveBtn = node("button", "btn-cms-primary btn-small", "Save row (0 tokens)");
+            saveBtn.type = "button";
+            saveBtn.addEventListener("click", function () {
+              var candidate = {
+                id: row.id,
+                day: dayInput.value.trim(),
+                closed: closedInput.checked,
+                open: closedInput.checked ? "" : openInput.value.trim(),
+                close: closedInput.checked ? "" : closeInput.value.trim(),
+                note: noteInput.value.trim()
+              };
+              var errs = validateHoursRowClient(candidate);
+              if (errs.length > 0) {
+                showBox(errBox, errs.join(" "));
+                return;
+              }
+              showBox(errBox, "");
+              var nextList = state.opening_hours.map(function (r) {
+                return r.id === row.id ? candidate : r;
+              });
+              saveHoursDirect(nextList, "Saved '" + candidate.day + "' (0 tokens used).");
+            });
+
+            var removeBtn = node("button", "btn-danger btn-small", "Remove");
+            removeBtn.type = "button";
+            removeBtn.addEventListener("click", function () {
+              deleteHoursDirect(row.id, row.day);
+            });
+
+            actions.appendChild(saveBtn);
+            actions.appendChild(removeBtn);
+            fields.appendChild(actions);
+            li.appendChild(fields);
+          }
+
+          el.hoursEditorList.appendChild(li);
+        });
+      }
+
+      function renderTeamEditor() {
+        el.tabTeamBtn.textContent = "Team Cards (" + state.team.length + ")";
+        clearNode(el.teamEditorList);
+
+        state.team.forEach(function (card) {
+          var isSelected = state.selectedSection === "team" && state.selectedId === card.id;
+          var li = node("li", isSelected ? "editor-item editor-item-selected" : "editor-item");
+          li.id = "editor-item-team-" + card.id;
+
+          var summaryRow = node("div", "editor-summary-row");
+          var summaryText = node("div", "editor-summary-text");
+          summaryText.appendChild(node("span", "editor-item-name", card.name || "Untitled member"));
+          summaryText.appendChild(node("span", "editor-item-sub", card.role || "No role set"));
+          summaryRow.appendChild(summaryText);
+          summaryRow.appendChild(node("span", "edit-badge", "Edit"));
+          summaryRow.appendChild(node("span", "selected-badge", "Editing"));
+
+          summaryRow.addEventListener("click", function () {
+            state.selectedSection = "team";
+            state.selectedId = isSelected ? null : card.id;
+            renderAll();
+          });
+          li.appendChild(summaryRow);
+
+          if (isSelected) {
+            var fields = node("div", "editor-fields");
+            var errBox = node("div", "status-box status-error is-hidden");
+
+            var nameGroup = node("div", "field-group");
+            nameGroup.appendChild(node("span", "field-label", "Full Name"));
+            var nameInput = node("input");
+            nameInput.type = "text";
+            nameInput.value = card.name;
+            nameGroup.appendChild(nameInput);
+            fields.appendChild(nameGroup);
+
+            var roleGroup = node("div", "field-group");
+            roleGroup.appendChild(node("span", "field-label", "Role / Specialty"));
+            var roleInput = node("input");
+            roleInput.type = "text";
+            roleInput.value = card.role;
+            roleGroup.appendChild(roleInput);
+            fields.appendChild(roleGroup);
+
+            var metaRow = node("div", "field-row");
+            var yearsGroup = node("div", "field-group");
+            yearsGroup.appendChild(node("span", "field-label", "Years Exp"));
+            var yearsInput = node("input");
+            yearsInput.type = "text";
+            yearsInput.value = card.years || "";
+            yearsGroup.appendChild(yearsInput);
+
+            var langGroup = node("div", "field-group");
+            langGroup.appendChild(node("span", "field-label", "Languages"));
+            var langInput = node("input");
+            langInput.type = "text";
+            langInput.value = card.languages || "";
+            langGroup.appendChild(langInput);
+
+            metaRow.appendChild(yearsGroup);
+            metaRow.appendChild(langGroup);
+            fields.appendChild(metaRow);
+
+            var photoGroup = node("div", "field-group");
+            photoGroup.appendChild(node("span", "field-label", "Photo path or URL (optional)"));
+            var photoInput = node("input");
+            photoInput.type = "text";
+            photoInput.value = card.photo || "";
+            photoInput.placeholder = "img/team/lukas-200.webp";
+            photoGroup.appendChild(photoInput);
+            fields.appendChild(photoGroup);
+
+            var bioGroup = node("div", "field-group");
+            bioGroup.appendChild(node("span", "field-label", "Short Bio"));
+            var bioInput = node("textarea");
+            bioInput.value = card.bio || "";
+            bioGroup.appendChild(bioInput);
+            fields.appendChild(bioGroup);
+
+            fields.appendChild(errBox);
+
+            var actions = node("div", "editor-actions");
+            var saveBtn = node("button", "btn-cms-primary btn-small", "Save card (0 tokens)");
+            saveBtn.type = "button";
+            saveBtn.addEventListener("click", function () {
+              var candidate = {
+                id: card.id,
+                name: nameInput.value.trim(),
+                role: roleInput.value.trim(),
+                years: yearsInput.value.trim(),
+                languages: langInput.value.trim(),
+                photo: photoInput.value.trim(),
+                bio: bioInput.value.trim()
+              };
+              var errs = validateTeamCardClient(candidate);
+              if (errs.length > 0) {
+                showBox(errBox, errs.join(" "));
+                return;
+              }
+              showBox(errBox, "");
+              var nextList = state.team.map(function (c) {
+                return c.id === card.id ? candidate : c;
+              });
+              saveTeamDirect(nextList, "Saved '" + candidate.name + "' (0 tokens used).");
+            });
+
+            var removeBtn = node("button", "btn-danger btn-small", "Remove");
+            removeBtn.type = "button";
+            removeBtn.addEventListener("click", function () {
+              deleteTeamDirect(card.id, card.name);
+            });
+
+            actions.appendChild(saveBtn);
+            actions.appendChild(removeBtn);
+            fields.appendChild(actions);
+            li.appendChild(fields);
+          }
+
+          el.teamEditorList.appendChild(li);
+        });
+      }
+
+      function renderServicesPreview(services) {
+        clearNode(el.servicesPreviewList);
+        if (!services || services.length === 0) {
+          el.servicesPreviewList.appendChild(node("li", "hours-note", "Services coming soon."));
+          return;
+        }
+
+        services.forEach(function (svc) {
+          var isSelected = state.panelOpen && state.selectedSection === "services" && state.selectedId === svc.id;
+          var isProposed = state.panelOpen && isProposedChanged("services", svc);
+          var cls = "tile-item editable-item";
+          if (isSelected) {
+            cls += " editable-selected";
+          } else if (isProposed) {
+            cls += " editable-proposed";
+          }
+
+          var li = node("li", cls);
+          var card = node("a", "tile-card");
+          card.href = svc.link || "services.html";
+          card.addEventListener("click", function (ev) {
+            if (state.panelOpen) {
+              ev.preventDefault();
+            }
+          });
+
+          var top = node("div", "tile-top");
+          top.appendChild(node("span", "tile-name", svc.name));
+          if (isProposed) {
+            top.appendChild(node("span", "proposed-badge", "Proposed"));
+          } else {
+            top.appendChild(node("span", "edit-badge", "Edit"));
+            top.appendChild(node("span", "selected-badge", "Selected"));
+          }
+          card.appendChild(top);
+
+          var metaParts = [];
+          if (svc.audience) {
+            metaParts.push(svc.audience);
+          }
+          if (svc.price) {
+            metaParts.push(svc.price);
+          }
+          if (metaParts.length > 0) {
+            card.appendChild(node("span", "tile-meta", metaParts.join(" · ")));
+          }
+
+          if (svc.description) {
+            card.appendChild(node("p", "tile-desc", svc.description));
+          }
+
+          li.appendChild(card);
+          li.addEventListener("click", function () {
+            selectItemDirect("services", svc.id);
+          });
+          el.servicesPreviewList.appendChild(li);
+        });
+      }
+
+      function renderServicesEditor() {
+        el.tabServicesBtn.textContent = "Services (" + state.services.length + ")";
+        clearNode(el.servicesEditorList);
+
+        state.services.forEach(function (svc) {
+          var isSelected = state.selectedSection === "services" && state.selectedId === svc.id;
+          var li = node("li", isSelected ? "editor-item editor-item-selected" : "editor-item");
+          li.id = "editor-item-services-" + svc.id;
+
+          var summaryRow = node("div", "editor-summary-row");
+          var summaryText = node("div", "editor-summary-text");
+          summaryText.appendChild(node("span", "editor-item-name", svc.name || "Untitled service"));
+          var sub = svc.audience + (svc.price ? " · " + svc.price : "");
+          summaryText.appendChild(node("span", "editor-item-sub", sub));
+          summaryRow.appendChild(summaryText);
+          summaryRow.appendChild(node("span", "edit-badge", "Edit"));
+          summaryRow.appendChild(node("span", "selected-badge", "Editing"));
+
+          summaryRow.addEventListener("click", function () {
+            state.selectedSection = "services";
+            state.selectedId = isSelected ? null : svc.id;
+            renderAll();
+          });
+          li.appendChild(summaryRow);
+
+          if (isSelected) {
+            var fields = node("div", "editor-fields");
+            var errBox = node("div", "status-box status-error is-hidden");
+
+            var nameGroup = node("div", "field-group");
+            nameGroup.appendChild(node("span", "field-label", "Service Name"));
+            var nameInput = node("input");
+            nameInput.type = "text";
+            nameInput.value = svc.name;
+            nameGroup.appendChild(nameInput);
+            fields.appendChild(nameGroup);
+
+            var metaRow = node("div", "field-row");
+            var audGroup = node("div", "field-group");
+            audGroup.appendChild(node("span", "field-label", "Audience"));
+            var audInput = node("input");
+            audInput.type = "text";
+            audInput.value = svc.audience;
+            audInput.placeholder = "Children 0–18 / Adults";
+            audGroup.appendChild(audInput);
+
+            var priceGroup = node("div", "field-group");
+            priceGroup.appendChild(node("span", "field-label", "Price (optional)"));
+            var priceInput = node("input");
+            priceInput.type = "text";
+            priceInput.value = svc.price || "";
+            priceInput.placeholder = "from 1,750 som";
+            priceGroup.appendChild(priceInput);
+
+            metaRow.appendChild(audGroup);
+            metaRow.appendChild(priceGroup);
+            fields.appendChild(metaRow);
+
+            var linkGroup = node("div", "field-group");
+            linkGroup.appendChild(node("span", "field-label", "Link (optional)"));
+            var linkInput = node("input");
+            linkInput.type = "text";
+            linkInput.value = svc.link || "services.html";
+            linkInput.placeholder = "services.html#pediatrics";
+            linkGroup.appendChild(linkInput);
+            fields.appendChild(linkGroup);
+
+            var descGroup = node("div", "field-group");
+            descGroup.appendChild(node("span", "field-label", "Description"));
+            var descInput = node("textarea");
+            descInput.value = svc.description || "";
+            descGroup.appendChild(descInput);
+            fields.appendChild(descGroup);
+
+            fields.appendChild(errBox);
+
+            var actions = node("div", "editor-actions");
+            var saveBtn = node("button", "btn-cms-primary btn-small", "Save service (0 tokens)");
+            saveBtn.type = "button";
+            saveBtn.addEventListener("click", function () {
+              var candidate = {
+                id: svc.id,
+                name: nameInput.value.trim(),
+                audience: audInput.value.trim(),
+                price: priceInput.value.trim(),
+                link: linkInput.value.trim(),
+                description: descInput.value.trim()
+              };
+              var errs = validateServiceClient(candidate);
+              if (errs.length > 0) {
+                showBox(errBox, errs.join(" "));
+                return;
+              }
+              showBox(errBox, "");
+              var nextList = state.services.map(function (s) {
+                return s.id === svc.id ? candidate : s;
+              });
+              saveServicesDirect(nextList, "Saved '" + candidate.name + "' (0 tokens used).");
+            });
+
+            var removeBtn = node("button", "btn-danger btn-small", "Remove");
+            removeBtn.type = "button";
+            removeBtn.addEventListener("click", function () {
+              deleteServiceDirect(svc.id, svc.name);
+            });
+
+            actions.appendChild(saveBtn);
+            actions.appendChild(removeBtn);
+            fields.appendChild(actions);
+            li.appendChild(fields);
+          }
+
+          el.servicesEditorList.appendChild(li);
+        });
+      }
+
+      function renderAnnouncementsPreview(items) {
+        var list = items || [];
+        var firstActive = null;
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].active) {
+            firstActive = list[i];
+            break;
+          }
+        }
+        if (firstActive) {
+          el.noticeBar.classList.remove("is-hidden");
+          el.noticeText.textContent = firstActive.title + ".";
+          if (firstActive.link) {
+            el.noticeLink.classList.remove("is-hidden");
+            el.noticeLink.href = firstActive.link;
+          } else {
+            el.noticeLink.classList.add("is-hidden");
+          }
+        } else {
+          el.noticeBar.classList.add("is-hidden");
+        }
+
+        clearNode(el.announcementsPreviewList);
+        var visible = state.panelOpen ? list : list.filter(function (a) { return a.active; });
+        if (visible.length === 0) {
+          el.announcementsPreviewList.appendChild(node("li", "hours-note", "No active announcements."));
+          return;
+        }
+
+        visible.forEach(function (ann) {
+          var isSelected = state.panelOpen && state.selectedSection === "announcements" && state.selectedId === ann.id;
+          var isProposed = state.panelOpen && isProposedChanged("announcements", ann);
+          var cls = "ann-card editable-item";
+          if (!ann.active) {
+            cls += " ann-draft";
+          }
+          if (isSelected) {
+            cls += " editable-selected";
+          } else if (isProposed) {
+            cls += " editable-proposed";
+          }
+
+          var li = node("li", cls);
+          var top = node("div", "ann-top");
+          top.appendChild(node("span", "ann-date", ann.date));
+          if (isProposed) {
+            top.appendChild(node("span", "proposed-badge", "Proposed"));
+          } else if (state.panelOpen && !ann.active && !isSelected) {
+            top.appendChild(node("span", "ann-hidden-badge", "Hidden"));
+          } else {
+            top.appendChild(node("span", "edit-badge", "Edit"));
+            top.appendChild(node("span", "selected-badge", "Selected"));
+          }
+          li.appendChild(top);
+          li.appendChild(node("h3", "ann-title", ann.title));
+          if (ann.summary) {
+            li.appendChild(node("p", "ann-summary", ann.summary));
+          }
+          if (ann.link) {
+            var lnk = node("a", "ann-link", "Details →");
+            lnk.href = ann.link;
+            lnk.addEventListener("click", function (ev) {
+              if (state.panelOpen) {
+                ev.preventDefault();
+              }
+            });
+            li.appendChild(lnk);
+          }
+
+          li.addEventListener("click", function () {
+            selectItemDirect("announcements", ann.id);
+          });
+          el.announcementsPreviewList.appendChild(li);
+        });
+      }
+
+      function renderAnnouncementsEditor() {
+        el.tabAnnouncementsBtn.textContent = "Announcements (" + state.announcements.length + ")";
+        clearNode(el.announcementsEditorList);
+
+        state.announcements.forEach(function (ann) {
+          var isSelected = state.selectedSection === "announcements" && state.selectedId === ann.id;
+          var li = node("li", isSelected ? "editor-item editor-item-selected" : "editor-item");
+          li.id = "editor-item-announcements-" + ann.id;
+
+          var summaryRow = node("div", "editor-summary-row");
+          var summaryText = node("div", "editor-summary-text");
+          summaryText.appendChild(node("span", "editor-item-name", ann.title || "Untitled announcement"));
+          summaryText.appendChild(node("span", "editor-item-sub", ann.date + (ann.active ? " · Published" : " · Hidden")));
+          summaryRow.appendChild(summaryText);
+          summaryRow.appendChild(node("span", "edit-badge", "Edit"));
+          summaryRow.appendChild(node("span", "selected-badge", "Editing"));
+
+          summaryRow.addEventListener("click", function () {
+            state.selectedSection = "announcements";
+            state.selectedId = isSelected ? null : ann.id;
+            renderAll();
+          });
+          li.appendChild(summaryRow);
+
+          if (isSelected) {
+            var fields = node("div", "editor-fields");
+            var errBox = node("div", "status-box status-error is-hidden");
+
+            var titleGroup = node("div", "field-group");
+            titleGroup.appendChild(node("span", "field-label", "Headline"));
+            var titleInput = node("input");
+            titleInput.type = "text";
+            titleInput.value = ann.title;
+            titleGroup.appendChild(titleInput);
+            fields.appendChild(titleGroup);
+
+            var dateGroup = node("div", "field-group");
+            dateGroup.appendChild(node("span", "field-label", "Date (YYYY-MM-DD)"));
+            var dateInput = node("input");
+            dateInput.type = "text";
+            dateInput.value = ann.date;
+            dateInput.placeholder = "2026-11-15";
+            dateGroup.appendChild(dateInput);
+            fields.appendChild(dateGroup);
+
+            var activeRow = node("div", "checkbox-row");
+            var activeInput = node("input", "checkbox-input");
+            activeInput.type = "checkbox";
+            activeInput.checked = Boolean(ann.active);
+            activeRow.appendChild(activeInput);
+            activeRow.appendChild(node("span", "field-label", "Published on visitor site"));
+            fields.appendChild(activeRow);
+
+            var linkGroup = node("div", "field-group");
+            linkGroup.appendChild(node("span", "field-label", "Link (optional)"));
+            var linkInput = node("input");
+            linkInput.type = "text";
+            linkInput.value = ann.link || "";
+            linkInput.placeholder = "services.html#lab or booking.html";
+            linkGroup.appendChild(linkInput);
+            fields.appendChild(linkGroup);
+
+            var sumGroup = node("div", "field-group");
+            sumGroup.appendChild(node("span", "field-label", "Summary"));
+            var sumInput = node("textarea");
+            sumInput.value = ann.summary || "";
+            sumGroup.appendChild(sumInput);
+            fields.appendChild(sumGroup);
+
+            fields.appendChild(errBox);
+
+            var actions = node("div", "editor-actions");
+            var saveBtn = node("button", "btn-cms-primary btn-small", "Save announcement (0 tokens)");
+            saveBtn.type = "button";
+            saveBtn.addEventListener("click", function () {
+              var candidate = {
+                id: ann.id,
+                title: titleInput.value.trim(),
+                date: dateInput.value.trim(),
+                active: activeInput.checked,
+                link: linkInput.value.trim(),
+                summary: sumInput.value.trim()
+              };
+              var errs = validateAnnouncementClient(candidate);
+              if (errs.length > 0) {
+                showBox(errBox, errs.join(" "));
+                return;
+              }
+              showBox(errBox, "");
+              var nextList = state.announcements.map(function (a) {
+                return a.id === ann.id ? candidate : a;
+              });
+              saveAnnouncementsDirect(nextList, "Saved '" + candidate.title + "' (0 tokens used).");
+            });
+
+            var removeBtn = node("button", "btn-danger btn-small", "Remove");
+            removeBtn.type = "button";
+            removeBtn.addEventListener("click", function () {
+              deleteAnnouncementDirect(ann.id, ann.title);
+            });
+
+            actions.appendChild(saveBtn);
+            actions.appendChild(removeBtn);
+            fields.appendChild(actions);
+            li.appendChild(fields);
+          }
+
+          el.announcementsEditorList.appendChild(li);
+        });
+      }
+
+      function renderAll() {
+        var previewData = activePreviewData();
+        renderMode();
+        renderProposal();
+        renderHoursPreview(previewData.opening_hours);
+        renderTeamPreview(previewData.team);
+        renderServicesPreview(previewData.services || []);
+        renderAnnouncementsPreview(previewData.announcements || []);
+        renderHoursEditor();
+        renderTeamEditor();
+        renderServicesEditor();
+        renderAnnouncementsEditor();
+      }
+
+      async function apiRequest(url, options) {
+        var resp = await fetch(url, options);
+        var data = await resp.json();
+        if (!resp.ok) {
+          var msg = (data.errors && data.errors.join(" ")) || data.error || ("Request failed (" + resp.status + ")");
+          throw new Error(msg);
+        }
+        return data;
+      }
+
+      async function loadInitialData() {
+        try {
+          var data = await apiRequest("/api/data", { method: "GET" });
+          state.opening_hours = data.opening_hours || [];
+          state.team = data.team || [];
+          state.services = data.services || [];
+          state.announcements = data.announcements || [];
+          state.mode = data.mode || "live";
+          state.model = data.model || "gemini-2.5-flash";
+          state.pendingProposal = data.pending_proposal || null;
+          renderAll();
+        } catch (err) {
+          flashError("Could not load CMS data: " + err.message);
+        }
+      }
+
+      async function saveHoursDirect(nextList, okMessage) {
+        try {
+          var data = await apiRequest("/api/hours", {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ opening_hours: nextList })
+          });
+          state.opening_hours = data.opening_hours;
+          renderAll();
+          flashSuccess(okMessage);
+        } catch (err) {
+          flashError(err.message);
+        }
+      }
+
+      async function deleteHoursDirect(rowId, label) {
+        try {
+          var data = await apiRequest("/api/hours/" + encodeURIComponent(rowId), { method: "DELETE" });
+          state.opening_hours = data.opening_hours;
+          if (state.selectedSection === "hours" && state.selectedId === rowId) {
+            state.selectedId = null;
+          }
+          renderAll();
+          flashSuccess("Removed '" + label + "' (0 tokens used).");
+        } catch (err) {
+          flashError(err.message);
+        }
+      }
+
+      async function saveTeamDirect(nextList, okMessage) {
+        try {
+          var data = await apiRequest("/api/team", {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ team: nextList })
+          });
+          state.team = data.team;
+          renderAll();
+          flashSuccess(okMessage);
+        } catch (err) {
+          flashError(err.message);
+        }
+      }
+
+      async function deleteTeamDirect(cardId, name) {
+        try {
+          var data = await apiRequest("/api/team/" + encodeURIComponent(cardId), { method: "DELETE" });
+          state.team = data.team;
+          if (state.selectedSection === "team" && state.selectedId === cardId) {
+            state.selectedId = null;
+          }
+          renderAll();
+          flashSuccess("Removed '" + name + "' (0 tokens used).");
+        } catch (err) {
+          flashError(err.message);
+        }
+      }
+
+      async function addHoursRowDirect() {
+        try {
+          var data = await apiRequest("/api/hours", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              day: "New schedule",
+              open: "09:00",
+              close: "17:00",
+              closed: false,
+              note: ""
+            })
+          });
+          state.opening_hours = data.opening_hours;
+          state.selectedSection = "hours";
+          state.selectedId = data.row.id;
+          setActiveTab("hours");
+          renderAll();
+          flashSuccess("Added new opening hours row (0 tokens used).");
+        } catch (err) {
+          flashError(err.message);
+        }
+      }
+
+      async function addTeamCardDirect() {
+        try {
+          var data = await apiRequest("/api/team", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              name: "Dr. New Specialist",
+              role: "Family physician",
+              years: "5",
+              languages: "en, ru",
+              bio: "Bio pending update.",
+              photo: ""
+            })
+          });
+          state.team = data.team;
+          state.selectedSection = "team";
+          state.selectedId = data.card.id;
+          setActiveTab("team");
+          renderAll();
+          flashSuccess("Added new team card (0 tokens used).");
+        } catch (err) {
+          flashError(err.message);
+        }
+      }
+
+      async function saveServicesDirect(nextList, okMessage) {
+        try {
+          var data = await apiRequest("/api/services", {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ services: nextList })
+          });
+          state.services = data.services;
+          renderAll();
+          flashSuccess(okMessage);
+        } catch (err) {
+          flashError(err.message);
+        }
+      }
+
+      async function deleteServiceDirect(svcId, name) {
+        try {
+          var data = await apiRequest("/api/services/" + encodeURIComponent(svcId), { method: "DELETE" });
+          state.services = data.services;
+          if (state.selectedSection === "services" && state.selectedId === svcId) {
+            state.selectedId = null;
+          }
+          renderAll();
+          flashSuccess("Removed '" + name + "' (0 tokens used).");
+        } catch (err) {
+          flashError(err.message);
+        }
+      }
+
+      async function addServiceDirect() {
+        try {
+          var data = await apiRequest("/api/services", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              name: "New service",
+              audience: "Children and adults",
+              price: "",
+              description: "Description pending update.",
+              link: "services.html"
+            })
+          });
+          state.services = data.services;
+          state.selectedSection = "services";
+          state.selectedId = data.service.id;
+          setActiveTab("services");
+          renderAll();
+          flashSuccess("Added new service (0 tokens used).");
+        } catch (err) {
+          flashError(err.message);
+        }
+      }
+
+      async function saveAnnouncementsDirect(nextList, okMessage) {
+        try {
+          var data = await apiRequest("/api/announcements", {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ announcements: nextList })
+          });
+          state.announcements = data.announcements;
+          renderAll();
+          flashSuccess(okMessage);
+        } catch (err) {
+          flashError(err.message);
+        }
+      }
+
+      async function deleteAnnouncementDirect(annId, title) {
+        try {
+          var data = await apiRequest("/api/announcements/" + encodeURIComponent(annId), { method: "DELETE" });
+          state.announcements = data.announcements;
+          if (state.selectedSection === "announcements" && state.selectedId === annId) {
+            state.selectedId = null;
+          }
+          renderAll();
+          flashSuccess("Removed '" + title + "' (0 tokens used).");
+        } catch (err) {
+          flashError(err.message);
+        }
+      }
+
+      async function addAnnouncementDirect() {
+        var today = new Date().toISOString().slice(0, 10);
+        try {
+          var data = await apiRequest("/api/announcements", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              title: "New clinic announcement",
+              date: today,
+              summary: "Add details for patients here.",
+              link: "booking.html",
+              active: true
+            })
+          });
+          state.announcements = data.announcements;
+          state.selectedSection = "announcements";
+          state.selectedId = data.announcement.id;
+          setActiveTab("announcements");
+          renderAll();
+          flashSuccess("Added new announcement (0 tokens used).");
+        } catch (err) {
+          flashError(err.message);
+        }
+      }
+
+      async function askAiPropose() {
+        var prompt = el.aiPromptInput.value.trim();
+        showBox(el.aiErrorBox, "");
+        if (!prompt) {
+          showBox(el.aiErrorBox, "Please type an instruction in plain English first.");
+          return;
+        }
+        el.askAiBtn.disabled = true;
+        showBox(el.aiStatusBox, state.mode === "offline" ? "Parsing request locally…" : "Asking Antigravity SDK (" + state.model + ")…");
+        try {
+          var data = await apiRequest("/api/ai/propose", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ prompt: prompt })
+          });
+          state.pendingProposal = data.proposal;
+          showBox(el.aiStatusBox, "");
+          renderAll();
+        } catch (err) {
+          showBox(el.aiStatusBox, "");
+          showBox(el.aiErrorBox, err.message);
+        } finally {
+          el.askAiBtn.disabled = false;
+        }
+      }
+
+      async function approveProposal() {
+        if (!hasRealProposal()) {
+          return;
+        }
+        try {
+          var data = await apiRequest("/api/ai/approve", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ proposal_id: state.pendingProposal.id })
+          });
+          state.opening_hours = data.opening_hours;
+          state.team = data.team;
+          state.services = data.services || state.services;
+          state.announcements = data.announcements || state.announcements;
+          state.pendingProposal = null;
+          el.aiPromptInput.value = "";
+          showBox(el.aiErrorBox, "");
+          showBox(el.aiStatusBox, "");
+          flashSuccess("Approved & saved: " + (data.summary || "Changes applied."));
+          renderAll();
+        } catch (err) {
+          showBox(el.aiErrorBox, err.message);
+        }
+      }
+
+      async function discardProposal() {
+        if (!state.pendingProposal) {
+          return;
+        }
+        var pid = state.pendingProposal.id;
+        try {
+          await apiRequest("/api/ai/discard", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ proposal_id: pid })
+          });
+          state.pendingProposal = null;
+          showBox(el.aiStatusBox, "Cancelled. Nothing was saved.");
+          showBox(el.aiErrorBox, "");
+          renderAll();
+        } catch (err) {
+          showBox(el.aiErrorBox, err.message);
+        }
+      }
+
+      el.togglePanelBtn.addEventListener("click", function () {
+        setPanelOpen(!state.panelOpen);
+      });
+
+      el.closePanelBtn.addEventListener("click", function () {
+        setPanelOpen(false);
+      });
+
+      el.bannerFocusBtn.addEventListener("click", function () {
+        if (el.proposalCard.scrollIntoView) {
+          el.proposalCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
+
+      el.tabHoursBtn.addEventListener("click", function () {
+        setActiveTab("hours");
+      });
+
+      el.tabTeamBtn.addEventListener("click", function () {
+        setActiveTab("team");
+      });
+
+      el.tabServicesBtn.addEventListener("click", function () {
+        setActiveTab("services");
+      });
+
+      el.tabAnnouncementsBtn.addEventListener("click", function () {
+        setActiveTab("announcements");
+      });
+
+      el.addHoursBtn.addEventListener("click", addHoursRowDirect);
+      el.addTeamBtn.addEventListener("click", addTeamCardDirect);
+      el.addServiceBtn.addEventListener("click", addServiceDirect);
+      el.addAnnouncementBtn.addEventListener("click", addAnnouncementDirect);
+      el.askAiBtn.addEventListener("click", askAiPropose);
+      el.approveBtn.addEventListener("click", approveProposal);
+      el.discardBtn.addEventListener("click", discardProposal);
+
+      el.exHoursBtn.addEventListener("click", function () {
+        el.aiPromptInput.value = "Change Mon–Fri hours to 08:30 to 17:30";
+      });
+      el.exFakeTimeBtn.addEventListener("click", function () {
+        el.aiPromptInput.value = "Change Saturday hours to 09:00 to 27:00";
+      });
+      el.exAddDocBtn.addEventListener("click", function () {
+        el.aiPromptInput.value = "Add Dr. Elena Kim as a Cardiologist with 9 years speaking en, ru";
+      });
+      el.exAddSvcBtn.addEventListener("click", function () {
+        el.aiPromptInput.value = "Add service Dermatology for Children and adults price from 2,500 som";
+      });
+      el.exAddAnnBtn.addEventListener("click", function () {
+        el.aiPromptInput.value = "Add announcement Free flu shot clinic on 2026-11-15 link booking.html";
+      });
+
+      loadInitialData();
+    })();
+  </script>
+</body>
+</html>

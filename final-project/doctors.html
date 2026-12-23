@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Врачи — MercyMed, Бишкек</title>
+  <meta name="description" content="Местные и иностранные врачи MercyMed: педиатры, терапевты, пульмонолог, гинеколог, детский гематолог-онколог, физиотерапевт и врач УЗИ.">
+  <link rel="canonical" href="https://mercymed.kg/ru/doctors/">
+  <link rel="alternate" hreflang="ru" href="https://mercymed.kg/ru/doctors/">
+  <link rel="alternate" hreflang="ky" href="https://mercymed.kg/ky/doctors/">
+  <link rel="alternate" hreflang="en" href="https://mercymed.kg/en/doctors/">
+  <link rel="alternate" hreflang="x-default" href="https://mercymed.kg/ru/doctors/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MercyMed">
+  <meta property="og:title" content="Врачи — MercyMed, Бишкек">
+  <meta property="og:description" content="Местные и иностранные врачи MercyMed: педиатры, терапевты, пульмонолог, гинеколог, детский гематолог-онколог, физиотерапевт и врач УЗИ.">
+  <meta property="og:url" content="https://mercymed.kg/ru/doctors/">
+  <meta property="og:image" content="https://mercymed.kg/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <!-- Onest is served from fonts/ and preloaded. Opened straight from disk (file://) the browser refuses local font files, so the same font then comes from Google Fonts. -->
+  <script>document.head.insertAdjacentHTML("beforeend", location.protocol === "file:"
+    ? '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&display=swap">'
+    : '<link rel="preload" href="fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>')</script>
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add("js"); setTimeout(() => document.documentElement.classList.add("ready"), 3000)</script>
+  <link rel="expect" href="#ready" blocking="render">
+</head>
+<body data-page="doctors">
+  <main id="main">
+
+    <section class="page-head">
+      <div class="container">
+        <h1 class="reveal" data-i18n="team_title"></h1>
+        <p class="lead reveal" data-i18n="team_sub"></p>
+      </div>
+    </section>
+    <section class="section section--top">
+      <div class="container">
+        <div class="chips reveal" id="teamFilter" role="group" data-i18n-attr="aria-label:team_filter"></div>
+        <ul class="team team--grid" id="teamList" aria-live="polite"></ul>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="container band__inner reveal">
+        <div>
+          <h2 data-i18n="band_title"></h2>
+          <p data-i18n="band_text"></p>
+        </div>
+        <div class="band__actions">
+          <a href="booking.html" class="btn btn--primary" data-i18n="cta_book"></a>
+          <a href="tel:+996770231813" class="btn btn--secondary js-tel"><svg class="icon icon--btn" aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="cta_call"></span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/icons.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/i18n-extra.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/instagram.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/main.js"></script>
+  <i id="ready" hidden></i>
+</body>
+</html>

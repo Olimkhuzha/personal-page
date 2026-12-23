@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Контакты — MercyMed, Бишкек</title>
+  <meta name="description" content="MercyMed: ул. Исакеева, 18/15, блок 3, ЖК «Ала-Тоо», Бишкек. Телефон и WhatsApp +996 770 231 813. Карта, 2ГИС, Google Карты.">
+  <link rel="canonical" href="https://mercymed.kg/ru/contact/">
+  <link rel="alternate" hreflang="ru" href="https://mercymed.kg/ru/contact/">
+  <link rel="alternate" hreflang="ky" href="https://mercymed.kg/ky/contact/">
+  <link rel="alternate" hreflang="en" href="https://mercymed.kg/en/contact/">
+  <link rel="alternate" hreflang="x-default" href="https://mercymed.kg/ru/contact/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MercyMed">
+  <meta property="og:title" content="Контакты — MercyMed, Бишкек">
+  <meta property="og:description" content="MercyMed: ул. Исакеева, 18/15, блок 3, ЖК «Ала-Тоо», Бишкек. Телефон и WhatsApp +996 770 231 813. Карта, 2ГИС, Google Карты.">
+  <meta property="og:url" content="https://mercymed.kg/ru/contact/">
+  <meta property="og:image" content="https://mercymed.kg/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <!-- Onest is served from fonts/ and preloaded. Opened straight from disk (file://) the browser refuses local font files, so the same font then comes from Google Fonts. -->
+  <script>document.head.insertAdjacentHTML("beforeend", location.protocol === "file:"
+    ? '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&display=swap">'
+    : '<link rel="preload" href="fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>')</script>
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add("js"); setTimeout(() => document.documentElement.classList.add("ready"), 3000)</script>
+  <link rel="expect" href="#ready" blocking="render">
+</head>
+<body data-page="contact">
+  <main id="main">
+
+    <section class="page-head">
+      <div class="container">
+        <h1 class="reveal" data-i18n="contact_title"></h1>
+        <p class="lead reveal" data-i18n="contact_sub"></p>
+      </div>
+    </section>
+    <section class="section section--top" id="contact">
+      <div class="container">
+        <ul class="ways">
+          <li class="way reveal">
+            <span class="way__icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span>
+            <h2 class="way__label" data-i18n="c_phone"></h2>
+            <p class="way__value"><a href="tel:+996770231813" class="js-phone"></a></p>
+            <div class="way__actions">
+              <button type="button" class="copy" id="copyPhone"><svg class="icon icon--btn" aria-hidden="true"><use href="#i-copy"/></svg><span data-i18n="c_copy"></span></button>
+            </div>
+          </li>
+          <li class="way reveal">
+            <span class="way__icon"><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg></span>
+            <h2 class="way__label" data-i18n="c_wa_t"></h2>
+            <p class="way__value way__value--md" data-i18n="c_wa_d"></p>
+            <div class="way__actions"><a href="#" class="copy js-wa" data-wa="wa_question"><svg class="icon icon--btn" aria-hidden="true"><use href="#i-message"/></svg><span data-i18n="c_wa"></span></a></div>
+          </li>
+          <li class="way reveal">
+            <span class="way__icon"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
+            <h2 class="way__label" data-i18n="c_address"></h2>
+            <p class="way__value way__value--md" data-i18n="c_address_v"></p>
+            <div class="way__actions"><a href="https://2gis.kg/bishkek/firm/70000001080819179" class="copy" target="_blank" rel="noopener"><svg class="icon icon--btn" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="c_2gis"></span></a></div>
+          </li>
+          <li class="way reveal">
+            <span class="way__icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span>
+            <h2 class="way__label" data-i18n="c_hours"></h2>
+            <p class="way__value way__value--md" data-i18n="c_hours_v"></p>
+            <div class="way__actions"><a href="booking.html" class="copy"><svg class="icon icon--btn" aria-hidden="true"><use href="#i-calendar"/></svg><span data-i18n="cta_book"></span></a></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section--gray" id="write">
+      <div class="container split split--contact">
+        <form class="form reveal" id="contactForm" novalidate>
+          <header class="form__head">
+            <h2 data-i18n="cf_title"></h2>
+            <p data-i18n="cf_sub"></p>
+          </header>
+          <fieldset class="field field--group">
+            <legend class="field__label" data-i18n="cf_topic"></legend>
+            <div class="quick"><label class="chip chip--radio"><input type="radio" name="topic" value="topic_question" checked><span data-i18n="topic_question"></span></label><label class="chip chip--radio"><input type="radio" name="topic" value="topic_org"><span data-i18n="topic_org"></span></label><label class="chip chip--radio"><input type="radio" name="topic" value="topic_mobile"><span data-i18n="topic_mobile"></span></label><label class="chip chip--radio"><input type="radio" name="topic" value="topic_other"><span data-i18n="topic_other"></span></label></div>
+          </fieldset>
+          <div class="form__row">
+            <label class="field"><span class="field__label"><span data-i18n="cf_name"></span> <b class="req" aria-hidden="true">*</b></span><input name="name" autocomplete="name" aria-describedby="err-name" required><span class="field__error" id="err-name"></span></label>
+            <label class="field"><span class="field__label"><span data-i18n="cf_l_phone"></span> <em class="field__opt" data-i18n="f_optional"></em></span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+996" aria-describedby="err-cphone"><span class="field__error" id="err-cphone"></span></label>
+          </div>
+          <label class="field"><span class="field__label"><span data-i18n="cf_msg"></span> <b class="req" aria-hidden="true">*</b></span><textarea name="message" rows="4" maxlength="1000" data-i18n-attr="placeholder:cf_msg_ph" aria-describedby="err-message" required></textarea><span class="field__error" id="err-message"></span></label>
+          <button type="submit" class="btn btn--primary btn--block"><svg class="icon icon--btn" aria-hidden="true"><use href="#i-message"/></svg><span data-i18n="f_submit"></span></button>
+          <p class="form__note"><span data-i18n="cf_book"></span> <a href="booking.html" data-i18n="cf_book_link"></a>.</p>
+        </form>
+        <div class="reveal">
+          <h2 class="contact__sub" data-i18n="c_route"></h2>
+          <div class="map">
+            <iframe data-i18n-attr="title:map_title" title="MercyMed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=42.858525,74.682501&amp;z=16&amp;output=embed"></iframe>
+          </div>
+          <div class="map__links">
+            <a href="https://2gis.kg/bishkek/firm/70000001080819179" class="btn btn--primary" target="_blank" rel="noopener"><svg class="icon icon--btn" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="c_2gis"></span></a>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=42.858525,74.682501" class="btn btn--secondary" target="_blank" rel="noopener" data-i18n="c_gmaps"></a>
+          </div>
+          <div class="online">
+            <h2 data-i18n="c_online"></h2>
+            <a href="https://odoctor.kg/clinics/bishkek/mercymed" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><span data-i18n="c_odoctor"></span><span class="arrow" aria-hidden="true">→</span></a>
+            <a href="https://2gis.kg/bishkek/firm/70000001080819179/tab/reviews" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span data-i18n="c_2gis_reviews"></span><span class="arrow" aria-hidden="true">→</span></a>
+            <a href="https://www.instagram.com/mercymed.kg/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg><span>Instagram @mercymed.kg</span><span class="arrow" aria-hidden="true">→</span></a>
+            <a href="mailto:medicalcenter@mercymed.kg" class="js-mailto"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span class="js-email-text">medicalcenter@mercymed.kg</span><span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/icons.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/i18n-extra.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/instagram.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/main.js"></script>
+  <i id="ready" hidden></i>
+</body>
+</html>

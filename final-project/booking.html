@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Запись на приём — MercyMed, Бишкек</title>
+  <meta name="description" content="Запишитесь в MercyMed за минуту: заполните форму, и WhatsApp откроется с готовым сообщением администратору. Или позвоните +996 770 231 813.">
+  <link rel="canonical" href="https://mercymed.kg/ru/booking/">
+  <link rel="alternate" hreflang="ru" href="https://mercymed.kg/ru/booking/">
+  <link rel="alternate" hreflang="ky" href="https://mercymed.kg/ky/booking/">
+  <link rel="alternate" hreflang="en" href="https://mercymed.kg/en/booking/">
+  <link rel="alternate" hreflang="x-default" href="https://mercymed.kg/ru/booking/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MercyMed">
+  <meta property="og:title" content="Запись на приём — MercyMed, Бишкек">
+  <meta property="og:description" content="Запишитесь в MercyMed за минуту: заполните форму, и WhatsApp откроется с готовым сообщением администратору. Или позвоните +996 770 231 813.">
+  <meta property="og:url" content="https://mercymed.kg/ru/booking/">
+  <meta property="og:image" content="https://mercymed.kg/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <!-- Onest is served from fonts/ and preloaded. Opened straight from disk (file://) the browser refuses local font files, so the same font then comes from Google Fonts. -->
+  <script>document.head.insertAdjacentHTML("beforeend", location.protocol === "file:"
+    ? '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&display=swap">'
+    : '<link rel="preload" href="fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>')</script>
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add("js"); setTimeout(() => document.documentElement.classList.add("ready"), 3000)</script>
+  <link rel="expect" href="#ready" blocking="render">
+</head>
+<body data-page="booking">
+  <main id="main">
+
+    <section class="page-head">
+      <div class="container">
+        <h1 class="reveal" data-i18n="booking_title"></h1>
+        <p class="lead reveal" data-i18n="booking_text"></p>
+      </div>
+    </section>
+    <section class="section section--top" id="booking">
+      <div class="container split booking">
+        <div class="booking__intro">
+          <ol class="steps reveal">
+            <li data-i18n="booking_steps_1"></li>
+            <li data-i18n="booking_steps_2"></li>
+            <li data-i18n="booking_steps_3"></li>
+          </ol>
+          <div class="alt-contact reveal">
+            <p><span data-i18n="booking_q"></span> <a href="#" class="js-wa" data-wa="wa_question" data-i18n="booking_q_link"></a></p>
+            <p><span data-i18n="booking_call"></span> <a href="tel:+996770231813" class="js-phone"></a></p>
+            <p><span data-i18n="booking_dm"></span> <a href="https://ig.me/m/mercymed.kg" target="_blank" rel="noopener">Instagram Direct</a></p>
+          </div>
+        </div>
+        <div class="booking__preview reveal">
+          <p class="wa-preview__label"><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg><span data-i18n="preview_title"></span></p>
+          <div class="wa-preview">
+            <div class="wa-preview__head"><img src="img/logo.svg" alt="" width="32" height="32"><span><b>MercyMed</b><small class="js-phone-text"></small></span></div>
+            <div class="wa-preview__chat"><div class="wa-preview__bubble" id="waPreview"></div></div>
+          </div>
+        </div>
+        <form class="form reveal" id="bookingForm" novalidate>
+          <p class="form__hint" data-i18n="f_required_note"></p>
+          <div class="form__row">
+            <label class="field"><span class="field__label"><span data-i18n="f_first"></span> <b class="req" aria-hidden="true">*</b></span><input name="firstName" autocomplete="given-name" aria-describedby="err-firstName" required><span class="field__error" id="err-firstName"></span></label>
+            <label class="field"><span class="field__label"><span data-i18n="f_last"></span> <b class="req" aria-hidden="true">*</b></span><input name="lastName" autocomplete="family-name" aria-describedby="err-lastName" required><span class="field__error" id="err-lastName"></span></label>
+          </div>
+          <div class="form__row">
+            <label class="field"><span class="field__label"><span data-i18n="f_dob"></span> <b class="req" aria-hidden="true">*</b></span><input type="text" name="dob" inputmode="numeric" autocomplete="bday" maxlength="10" data-i18n-attr="placeholder:f_dob_ph" aria-describedby="err-dob" required><span class="field__error" id="err-dob"></span></label>
+            <label class="field"><span class="field__label"><span data-i18n="f_phone"></span> <b class="req" aria-hidden="true">*</b></span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+996" aria-describedby="err-phone" required><span class="field__error" id="err-phone"></span></label>
+          </div>
+          <fieldset class="field field--group">
+            <legend class="field__label"><span data-i18n="f_who"></span> <em class="field__opt" data-i18n="f_optional"></em></legend>
+            <div class="quick"><label class="chip chip--radio"><input type="radio" name="who" value="who_child"><span data-i18n="who_child"></span></label><label class="chip chip--radio"><input type="radio" name="who" value="who_adult"><span data-i18n="who_adult"></span></label><label class="chip chip--radio"><input type="radio" name="who" value="who_preg"><span data-i18n="who_preg"></span></label></div>
+          </fieldset>
+          <label class="field"><span class="field__label"><span data-i18n="f_doctor"></span> <em class="field__opt" data-i18n="f_optional"></em></span><select name="doctor" id="fDoctor"></select></label>
+          <label class="field"><span class="field__label"><span data-i18n="f_service"></span> <em class="field__opt" data-i18n="f_optional"></em></span><select name="service" id="fService"></select></label>
+          <label class="field"><span class="field__label"><span data-i18n="f_when"></span> <em class="field__opt" data-i18n="f_optional"></em></span><input name="when" id="fWhen" maxlength="80" data-i18n-attr="placeholder:f_when_ph"></label>
+          <div class="quick" id="whenQuick" role="group" data-i18n-attr="aria-label:f_when"></div>
+          <label class="field"><span class="field__label"><span data-i18n="f_comment"></span> <em class="field__opt" data-i18n="f_optional"></em></span><textarea name="comment" rows="3" maxlength="500" data-i18n-attr="placeholder:f_comment_ph"></textarea></label>
+          <p class="form__error" id="formError" role="alert"></p>
+          <button type="submit" class="btn btn--primary btn--block"><svg class="icon icon--btn" aria-hidden="true"><use href="#i-message"/></svg><span data-i18n="f_submit"></span></button>
+          <p class="form__note" data-i18n="f_note"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section section--gray" id="faq">
+      <div class="container faq-wrap">
+        <h2 class="reveal" data-i18n="faq_title"></h2>
+        <div class="faq reveal" id="faqList"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/icons.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/i18n-extra.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/instagram.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/main.js"></script>
+  <i id="ready" hidden></i>
+</body>
+</html>

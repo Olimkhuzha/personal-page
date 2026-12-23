@@ -1,0 +1,1573 @@
+/* MercyMed Homepage + Toggleable Staff CMS Side Panel
+ * Strict Allowlist CSS: Flexbox, Box Model, color/background/font, :hover,
+ * @media, border-radius, overflow-y.
+ * NO Grid, NO position, NO outline, NO CSS variables.
+ */
+
+@font-face {
+  font-family: "Onest";
+  font-style: normal;
+  font-weight: 400;
+  src: url(fonts/onest-cyrillic-ext.woff2) format("woff2");
+}
+
+@font-face {
+  font-family: "Onest";
+  font-style: normal;
+  font-weight: 400;
+  src: url(fonts/onest-cyrillic.woff2) format("woff2");
+}
+
+@font-face {
+  font-family: "Onest";
+  font-style: normal;
+  font-weight: 400;
+  src: url(fonts/onest-latin.woff2) format("woff2");
+}
+
+@font-face {
+  font-family: "Onest";
+  font-style: normal;
+  font-weight: 500;
+  src: url(fonts/onest-latin.woff2) format("woff2");
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  margin: 0;
+  padding: 0;
+  background-color: #ffffff;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #3a3b3d;
+  background-color: #ffffff;
+}
+
+h1, h2, h3, p, ul, li {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: #b8520a;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 999px;
+  border: 1px solid #d2d2d7;
+  background-color: #ffffff;
+  color: #3a3b3d;
+  padding: 8px 16px;
+}
+
+button:hover {
+  border-color: #3a3b3d;
+  background-color: #f5f5f7;
+}
+
+input, textarea {
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #111827;
+  background-color: #ffffff;
+  border: 1px solid #93c5fd;
+  border-radius: 8px;
+  padding: 8px 10px;
+  width: 100%;
+}
+
+input:hover, textarea:hover {
+  border-color: #2563eb;
+}
+
+textarea {
+  min-height: 76px;
+}
+
+/* App shell & split workspace */
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.workspace {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.site-view {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  background-color: #ffffff;
+}
+
+.cms-open.app-shell {
+  height: 100vh;
+}
+
+.cms-open .site-view {
+  overflow-y: auto;
+}
+
+.container {
+  width: 100%;
+  max-width: 1168px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+/* MercyMed promo notice strip */
+.notice {
+  background-color: #fef1df;
+  border-bottom: 1px solid #fae0bc;
+}
+
+.notice-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding-top: 9px;
+  padding-bottom: 9px;
+  font-size: 14px;
+  color: #3a3b3d;
+  text-align: center;
+}
+
+.notice-link {
+  color: #9a4408;
+  font-weight: 500;
+  text-decoration: underline;
+}
+
+/* MercyMed contact utility bar */
+.topbar {
+  background-color: #f5f5f7;
+  border-bottom: 1px solid #e5e5ea;
+}
+
+.topbar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  font-size: 13px;
+  color: #636466;
+}
+
+.topbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+
+.topbar-link {
+  color: #636466;
+}
+
+.topbar-link:hover {
+  color: #3a3b3d;
+  text-decoration: none;
+}
+
+/* MercyMed main header */
+.site-header {
+  background-color: #ffffff;
+  border-bottom: 1px solid #ececef;
+}
+
+.header-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #636466;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.logo:hover {
+  text-decoration: none;
+}
+
+.logo-mark {
+  width: 40px;
+  height: 40px;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wordmark {
+  width: 121px;
+  height: 22px;
+}
+
+.logo-sub {
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 1.5px;
+  color: #636466;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-link {
+  font-size: 15px;
+  color: #636466;
+  padding-top: 6px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid transparent;
+}
+
+.nav-link:hover {
+  color: #3a3b3d;
+  border-bottom-color: #f7941d;
+  text-decoration: none;
+}
+
+.header-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* MercyMed buttons */
+.btn-orange {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 500;
+  color: #3a3b3d;
+  background-color: #f7941d;
+  border: 1px solid #f7941d;
+  border-radius: 999px;
+  padding: 9px 18px;
+  text-decoration: none;
+}
+
+.btn-orange:hover {
+  background-color: #ee8710;
+  border-color: #ee8710;
+  color: #3a3b3d;
+  text-decoration: none;
+}
+
+.btn-secondary {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 500;
+  color: #3a3b3d;
+  background-color: #ffffff;
+  border: 1px solid #d2d2d7;
+  border-radius: 999px;
+  padding: 9px 18px;
+  text-decoration: none;
+}
+
+.btn-secondary:hover {
+  border-color: #3a3b3d;
+  background-color: #f5f5f7;
+  text-decoration: none;
+}
+
+.btn-light {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffffff;
+  background-color: #636466;
+  border: 1px solid #d2d2d7;
+  border-radius: 999px;
+  padding: 9px 18px;
+  text-decoration: none;
+}
+
+.btn-light:hover {
+  border-color: #ffffff;
+  background-color: #525355;
+  text-decoration: none;
+}
+
+/* Single discreet Staff CMS button in header */
+.cms-toggle-btn {
+  font-size: 13px;
+  font-weight: 500;
+  color: #636466;
+  background-color: #f5f5f7;
+  border: 1px solid #d2d2d7;
+  border-radius: 999px;
+  padding: 7px 14px;
+}
+
+.cms-toggle-btn:hover {
+  color: #1e3a8a;
+  background-color: #eff6ff;
+  border-color: #60a5fa;
+}
+
+.cms-open .cms-toggle-btn {
+  color: #ffffff;
+  background-color: #2563eb;
+  border-color: #1d4ed8;
+}
+
+.cms-open .cms-toggle-btn:hover {
+  background-color: #1d4ed8;
+  border-color: #1e40af;
+}
+
+/* Hero band (warm dark clinic slate matching MercyMed) */
+.hero-band {
+  background-color: #4a4c4f;
+  color: #ffffff;
+  padding-top: 48px;
+  padding-bottom: 48px;
+}
+
+.hero-layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 36px;
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 280px;
+}
+
+.hero-title {
+  font-size: 46px;
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -1px;
+  color: #ffffff;
+}
+
+.hero-lead {
+  font-size: 18px;
+  line-height: 1.5;
+  color: #e6e6e8;
+  margin-top: 18px;
+  max-width: 520px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.hero-proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 24px;
+  font-size: 14px;
+  color: #e6e6e8;
+}
+
+.hero-proof-link {
+  color: #ffffff;
+}
+
+.hero-proof-link:hover {
+  color: #fef1df;
+}
+
+.hero-media {
+  flex: 1;
+  min-width: 280px;
+  max-width: 520px;
+}
+
+.hero-photo {
+  width: 100%;
+  border-radius: 20px;
+  border: 1px solid #636466;
+}
+
+/* Quick info row under hero */
+.info-strip {
+  background-color: #ffffff;
+  padding-top: 40px;
+  padding-bottom: 24px;
+}
+
+.info-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.info-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 180px;
+  border-top: 1px solid #d2d2d7;
+  padding-top: 16px;
+}
+
+.info-label {
+  font-size: 13px;
+  color: #636466;
+}
+
+.info-value {
+  font-size: 15px;
+  font-weight: 500;
+  color: #3a3b3d;
+}
+
+.info-value-link {
+  color: #3a3b3d;
+}
+
+.info-value-link:hover {
+  color: #b8520a;
+}
+
+/* General page sections */
+.page-section {
+  padding-top: 56px;
+  padding-bottom: 56px;
+  background-color: #ffffff;
+}
+
+.page-section-gray {
+  background-color: #f5f5f7;
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.section-title {
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.6px;
+  color: #3a3b3d;
+}
+
+.section-sub {
+  font-size: 17px;
+  color: #636466;
+  margin-top: 8px;
+}
+
+.text-link {
+  font-size: 15px;
+  font-weight: 500;
+  color: #b8520a;
+}
+
+/* Service tiles */
+.tiles-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.tile-item {
+  width: 23%;
+  min-width: 210px;
+  flex-grow: 1;
+}
+
+.tile-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  padding: 20px;
+  border: 1px solid #d2d2d7;
+  border-radius: 20px;
+  background-color: #ffffff;
+  color: #3a3b3d;
+  text-decoration: none;
+}
+
+.tile-card:hover {
+  border-color: #f7941d;
+  background-color: #fffbf5;
+  text-decoration: none;
+}
+
+.tile-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.tile-name {
+  font-size: 16px;
+  font-weight: 500;
+  color: #3a3b3d;
+}
+
+.tile-meta {
+  font-size: 13px;
+  color: #636466;
+}
+
+.tile-desc {
+  font-size: 13px;
+  line-height: 1.45;
+  color: #636466;
+}
+
+.tile-link {
+  font-size: 13px;
+  font-weight: 500;
+  color: #b8520a;
+  margin-top: 4px;
+}
+
+/* Opening Hours section (visitor styling by default) */
+.hours-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-top: 1px solid #d2d2d7;
+}
+
+.hours-item {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 14px;
+  border-bottom: 1px solid #d2d2d7;
+  background-color: #ffffff;
+}
+
+.hours-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hours-day {
+  font-size: 16px;
+  font-weight: 500;
+  color: #3a3b3d;
+}
+
+.hours-note {
+  font-size: 14px;
+  color: #636466;
+}
+
+.hours-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hours-time {
+  font-size: 16px;
+  font-weight: 500;
+  color: #3a3b3d;
+}
+
+.hours-closed {
+  color: #991b1b;
+}
+
+/* Team Cards section (visitor styling by default) */
+.team-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.team-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 22%;
+  min-width: 220px;
+  flex-grow: 1;
+  background-color: #f5f5f7;
+  padding: 0;
+  border-radius: 20px;
+}
+
+.team-photo-box {
+  width: 100%;
+  border-radius: 20px;
+  background-color: #e9e9ed;
+}
+
+.team-photo {
+  width: 100%;
+  border-radius: 20px;
+}
+
+.avatar-fallback {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 220px;
+  border-radius: 20px;
+  background-color: #e9e9ed;
+  color: #636466;
+  font-size: 36px;
+  font-weight: 500;
+}
+
+.team-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.team-name-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.team-name {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #3a3b3d;
+}
+
+.team-role {
+  font-size: 14px;
+  color: #636466;
+}
+
+.team-bio {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #3a3b3d;
+  margin-top: 4px;
+}
+
+.team-meta {
+  font-size: 13px;
+  color: #636466;
+  margin-top: 4px;
+}
+
+.team-book-link {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 500;
+  color: #b8520a;
+  margin-top: 6px;
+}
+
+/* Why MercyMed section */
+.why-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  align-items: stretch;
+}
+
+.lab-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+  min-width: 280px;
+  padding: 36px;
+  border-radius: 24px;
+  background-color: #fef1df;
+}
+
+.lab-tag {
+  font-size: 13px;
+  font-weight: 500;
+  color: #9a4408;
+}
+
+.lab-title {
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #3a3b3d;
+}
+
+.lab-text {
+  font-size: 17px;
+  color: #3a3b3d;
+}
+
+.facts-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  flex: 1;
+  min-width: 280px;
+}
+
+.fact-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 45%;
+  min-width: 140px;
+  flex-grow: 1;
+  border-top: 1px solid #d2d2d7;
+  padding-top: 20px;
+}
+
+.fact-num {
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 1.1;
+  color: #3a3b3d;
+}
+
+.fact-desc {
+  font-size: 14px;
+  color: #636466;
+}
+
+/* News strip */
+.news-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.news-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 30%;
+  min-width: 240px;
+  flex-grow: 1;
+}
+
+.news-img {
+  width: 100%;
+  border-radius: 20px;
+}
+
+.news-date {
+  font-size: 13px;
+  color: #636466;
+}
+
+.news-title {
+  font-size: 18px;
+  font-weight: 500;
+  color: #3a3b3d;
+}
+
+.news-text {
+  font-size: 14px;
+  color: #636466;
+}
+
+/* Announcements (CMS-driven on homepage) */
+.ann-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.ann-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 31%;
+  min-width: 240px;
+  flex-grow: 1;
+  padding: 20px;
+  background-color: #fef1df;
+  border: 1px solid #fae0bc;
+  border-radius: 20px;
+}
+
+.ann-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.ann-date {
+  font-size: 13px;
+  color: #9a4408;
+  font-weight: 500;
+}
+
+.ann-title {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #3a3b3d;
+}
+
+.ann-summary {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #3a3b3d;
+}
+
+.ann-link {
+  font-size: 14px;
+  font-weight: 500;
+  color: #9a4408;
+  margin-top: 4px;
+}
+
+.ann-hidden-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #6b7280;
+  background-color: #f3f4f6;
+  border: 1px solid #d1d5db;
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.ann-draft {
+  background-color: #f9fafb;
+  border-color: #d1d5db;
+}
+
+.cms-open .ann-card.editable-item {
+  margin-bottom: 0;
+}
+
+/* Call-to-action band */
+.cta-band {
+  background-color: #636466;
+  color: #ffffff;
+  padding-top: 56px;
+  padding-bottom: 56px;
+}
+
+.cta-band-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.cta-band-title {
+  font-size: 32px;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.cta-band-text {
+  font-size: 17px;
+  color: #e6e6e8;
+  margin-top: 8px;
+  max-width: 560px;
+}
+
+.cta-band-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* MercyMed footer */
+.site-footer {
+  background-color: #f5f5f7;
+  padding-top: 56px;
+  padding-bottom: 32px;
+  font-size: 14px;
+  color: #636466;
+}
+
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1.5;
+  min-width: 220px;
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-width: 150px;
+}
+
+.footer-heading {
+  font-size: 14px;
+  font-weight: 500;
+  color: #3a3b3d;
+  margin-bottom: 4px;
+}
+
+.footer-link {
+  color: #636466;
+}
+
+.footer-link:hover {
+  color: #3a3b3d;
+}
+
+.footer-bottom {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid #d2d2d7;
+  font-size: 13px;
+  color: #636466;
+}
+
+/* =====================================================================
+ * CMS EDIT OVERLAYS — ACTIVE ONLY WHEN SIDE PANEL IS OPEN (.cms-open)
+ * Closed state = pure visitor MercyMed site (no dashed borders, no badges)
+ * ===================================================================== */
+.edit-badge {
+  display: none;
+  font-size: 11px;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #2563eb;
+  border-radius: 999px;
+  padding: 2px 9px;
+}
+
+.selected-badge {
+  display: none;
+  font-size: 11px;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #1d4ed8;
+  border-radius: 999px;
+  padding: 2px 9px;
+}
+
+.proposed-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #16a34a;
+  border-radius: 999px;
+  padding: 2px 9px;
+}
+
+.cms-open .editable-item {
+  border: 2px dashed #60a5fa;
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 10px;
+  background-color: #f8fbff;
+}
+
+.cms-open .tile-item.editable-item {
+  margin-bottom: 0;
+}
+
+.cms-open .tile-card {
+  border: 0;
+  padding: 0;
+  background-color: transparent;
+}
+
+.cms-open .editable-item:hover {
+  border: 2px dashed #2563eb;
+  background-color: #eff6ff;
+}
+
+.cms-open .editable-item:hover .edit-badge {
+  display: inline-block;
+}
+
+.cms-open .editable-selected {
+  border: 2px solid #1d4ed8;
+  background-color: #dbeafe;
+}
+
+.cms-open .editable-selected:hover {
+  border: 2px solid #1d4ed8;
+  background-color: #dbeafe;
+}
+
+.cms-open .editable-selected .selected-badge {
+  display: inline-block;
+}
+
+.cms-open .editable-selected .edit-badge {
+  display: none;
+}
+
+.cms-open .editable-proposed {
+  border: 2px solid #16a34a;
+  background-color: #f0fdf4;
+}
+
+.cms-open .hours-list {
+  border-top: 0;
+}
+
+.preview-banner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  background-color: #dbeafe;
+  border-bottom: 2px solid #2563eb;
+  color: #1e3a8a;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* =====================================================================
+ * TOGGLEABLE STAFF CMS SIDE PANEL
+ * ===================================================================== */
+.cms-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 420px;
+  min-width: 340px;
+  max-width: 100%;
+  padding: 18px;
+  background-color: #ffffff;
+  border-left: 2px solid #93c5fd;
+  overflow-y: auto;
+}
+
+.is-hidden {
+  display: none;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #dbeafe;
+}
+
+.panel-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1e3a8a;
+}
+
+.btn-cms-primary {
+  font-size: 13px;
+  font-weight: 500;
+  background-color: #2563eb;
+  border: 1px solid #1d4ed8;
+  color: #ffffff;
+  border-radius: 10px;
+  padding: 8px 14px;
+}
+
+.btn-cms-primary:hover {
+  background-color: #1d4ed8;
+  border-color: #1e40af;
+  color: #ffffff;
+}
+
+.btn-approve {
+  font-size: 13px;
+  font-weight: 500;
+  background-color: #16a34a;
+  border: 1px solid #15803d;
+  color: #ffffff;
+  border-radius: 10px;
+  padding: 8px 14px;
+}
+
+.btn-approve:hover {
+  background-color: #15803d;
+  border-color: #166534;
+  color: #ffffff;
+}
+
+.btn-danger {
+  font-size: 13px;
+  font-weight: 500;
+  background-color: #ffffff;
+  border: 1px solid #fca5a5;
+  color: #b91c1c;
+  border-radius: 10px;
+  padding: 8px 14px;
+}
+
+.btn-danger:hover {
+  background-color: #fef2f2;
+  border-color: #dc2626;
+  color: #991b1b;
+}
+
+.btn-small {
+  font-size: 12px;
+  padding: 5px 10px;
+  border-radius: 8px;
+}
+
+/* TOP: Ask AI in Plain English box */
+.ai-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  background-color: #eff6ff;
+  border: 2px solid #2563eb;
+  border-radius: 14px;
+}
+
+.ai-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.ai-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1e3a8a;
+}
+
+.ai-badge {
+  font-size: 11px;
+  font-weight: 500;
+  color: #1d4ed8;
+  background-color: #dbeafe;
+  border: 1px solid #60a5fa;
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.ai-desc {
+  font-size: 12px;
+  color: #1e40af;
+}
+
+.ai-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip-btn {
+  font-size: 11px;
+  font-weight: 500;
+  color: #1e40af;
+  background-color: #ffffff;
+  border: 1px solid #93c5fd;
+  border-radius: 999px;
+  padding: 4px 9px;
+}
+
+.chip-btn:hover {
+  background-color: #dbeafe;
+  border-color: #1d4ed8;
+}
+
+.ai-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.ai-model-note {
+  font-size: 11px;
+  color: #1e40af;
+}
+
+/* Proposed Changes Preview Card (hidden until real change!) */
+.proposal-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  background-color: #f0fdf4;
+  border: 2px solid #16a34a;
+  border-radius: 12px;
+}
+
+.proposal-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #14532d;
+}
+
+.proposal-summary {
+  font-size: 13px;
+  color: #166534;
+}
+
+.proposal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: #14532d;
+}
+
+.proposal-list-item {
+  border-left: 2px solid #22c55e;
+  padding-left: 8px;
+}
+
+.proposal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Status boxes */
+.status-box {
+  font-size: 13px;
+  border-radius: 10px;
+  padding: 9px 12px;
+  word-break: break-word;
+}
+
+.status-error {
+  color: #991b1b;
+  background-color: #fef2f2;
+  border: 1px solid #f87171;
+}
+
+.status-success {
+  color: #166534;
+  background-color: #f0fdf4;
+  border: 1px solid #4ade80;
+}
+
+.status-info {
+  color: #1e40af;
+  background-color: #eff6ff;
+  border: 1px solid #60a5fa;
+}
+
+/* Panel section tabs */
+.panel-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tab-btn {
+  flex: 1;
+  min-width: 140px;
+  text-align: center;
+  font-size: 13px;
+  padding: 8px 8px;
+  border: 2px dashed #60a5fa;
+  border-radius: 10px;
+  background-color: #f8fbff;
+  color: #1e40af;
+  font-weight: 600;
+}
+
+.tab-btn:hover {
+  border: 2px dashed #2563eb;
+  background-color: #eff6ff;
+}
+
+.tab-active {
+  border: 2px solid #1d4ed8;
+  background-color: #dbeafe;
+  color: #1e3a8a;
+}
+
+.tab-active:hover {
+  border: 2px solid #1d4ed8;
+  background-color: #dbeafe;
+}
+
+/* Direct editor items */
+.editor-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.editor-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.editor-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.token-note {
+  font-size: 11px;
+  color: #1e40af;
+}
+
+.editor-items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.editor-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 2px dashed #60a5fa;
+  border-radius: 12px;
+  background-color: #f8fbff;
+  padding: 12px;
+}
+
+.editor-item:hover {
+  border: 2px dashed #2563eb;
+  background-color: #eff6ff;
+}
+
+.editor-item:hover .edit-badge {
+  display: inline-block;
+}
+
+.editor-item-selected {
+  border: 2px solid #1d4ed8;
+  background-color: #eff6ff;
+}
+
+.editor-item-selected:hover {
+  border: 2px solid #1d4ed8;
+  background-color: #eff6ff;
+}
+
+.editor-item-selected .selected-badge {
+  display: inline-block;
+}
+
+.editor-item-selected .edit-badge {
+  display: none;
+}
+
+.editor-summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.editor-summary-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.editor-item-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.editor-item-sub {
+  font-size: 12px;
+  color: #4b5563;
+}
+
+.editor-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #bfdbfe;
+}
+
+.field-row {
+  display: flex;
+  gap: 8px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.field-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #1e3a8a;
+}
+
+.field-hint {
+  font-size: 11px;
+  color: #4b5563;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.checkbox-input {
+  width: 16px;
+  height: 16px;
+}
+
+.editor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+/* Responsive */
+@media (max-width: 1020px) {
+  .cms-open.app-shell {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .workspace {
+    flex-direction: column;
+  }
+
+  .cms-panel {
+    width: 100%;
+    min-width: 0;
+    border-left: 0;
+    border-top: 2px solid #93c5fd;
+    order: -1;
+  }
+
+  .team-card {
+    width: 46%;
+  }
+
+  .tile-item {
+    width: 46%;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-title {
+    font-size: 32px;
+  }
+
+  .section-title {
+    font-size: 26px;
+  }
+
+  .team-card {
+    width: 100%;
+  }
+
+  .tile-item {
+    width: 100%;
+  }
+
+  .news-card {
+    width: 100%;
+  }
+
+  .ann-card {
+    width: 100%;
+  }
+
+  .fact-box {
+    width: 100%;
+  }
+
+  .field-row {
+    flex-direction: column;
+  }
+}

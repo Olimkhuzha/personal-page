@@ -1,0 +1,4 @@
+# MercyMed Staff CMS backend dependencies
+# Live AI mode uses the Google Antigravity Python SDK (requires GEMINI_API_KEY).
+# Offline mode (`python app.py --offline`) uses only the Python standard library.
+google-antigravity
